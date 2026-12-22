@@ -1,0 +1,1250 @@
+{
+ "lora_unet_input_blocks_4_1_proj_in.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_proj_in.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_4_1_proj_in.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_4_1_proj_out.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn1_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn1_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn1_to_k.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn1_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn1_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn1_to_out_0.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn1_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn1_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn1_to_q.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn1_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn1_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn1_to_v.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn2_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn2_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn2_to_k.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn2_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn2_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn2_to_out_0.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn2_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn2_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn2_to_q.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn2_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn2_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_attn2_to_v.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_ff_net_0_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_ff_net_0_proj.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_ff_net_0_proj.lora_up.weight": {
+  "shape": [
+   5120,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_ff_net_2.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_ff_net_2.lora_down.weight": {
+  "shape": [
+   16,
+   2560
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_0_ff_net_2.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn1_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn1_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn1_to_k.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn1_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn1_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn1_to_out_0.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn1_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn1_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn1_to_q.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn1_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn1_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn1_to_v.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn2_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn2_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn2_to_k.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn2_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn2_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn2_to_out_0.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn2_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn2_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn2_to_q.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn2_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn2_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_attn2_to_v.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_ff_net_0_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_ff_net_0_proj.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_ff_net_0_proj.lora_up.weight": {
+  "shape": [
+   5120,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_ff_net_2.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_ff_net_2.lora_down.weight": {
+  "shape": [
+   16,
+   2560
+  ]
+ },
+ "lora_unet_input_blocks_4_1_transformer_blocks_1_ff_net_2.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_proj_in.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_proj_in.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_5_1_proj_in.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_5_1_proj_out.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn1_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn1_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn1_to_k.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn1_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn1_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn1_to_out_0.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn1_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn1_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn1_to_q.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn1_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn1_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn1_to_v.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn2_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn2_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn2_to_k.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn2_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn2_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn2_to_out_0.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn2_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn2_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn2_to_q.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn2_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn2_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_attn2_to_v.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_ff_net_0_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_ff_net_0_proj.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_ff_net_0_proj.lora_up.weight": {
+  "shape": [
+   5120,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_ff_net_2.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_ff_net_2.lora_down.weight": {
+  "shape": [
+   16,
+   2560
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_0_ff_net_2.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn1_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn1_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn1_to_k.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn1_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn1_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn1_to_out_0.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn1_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn1_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn1_to_q.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn1_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn1_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn1_to_v.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn2_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn2_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn2_to_k.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn2_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn2_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn2_to_out_0.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn2_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn2_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn2_to_q.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn2_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn2_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_attn2_to_v.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_ff_net_0_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_ff_net_0_proj.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_ff_net_0_proj.lora_up.weight": {
+  "shape": [
+   5120,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_ff_net_2.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_ff_net_2.lora_down.weight": {
+  "shape": [
+   16,
+   2560
+  ]
+ },
+ "lora_unet_input_blocks_5_1_transformer_blocks_1_ff_net_2.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_proj_in.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_proj_in.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_proj_in.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_proj_out.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn1_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn1_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn1_to_k.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn1_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn1_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn1_to_out_0.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn1_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn1_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn1_to_q.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn1_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn1_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn1_to_v.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn2_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn2_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn2_to_k.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn2_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn2_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn2_to_out_0.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn2_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn2_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn2_to_q.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn2_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn2_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_attn2_to_v.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_ff_net_0_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_ff_net_0_proj.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_ff_net_0_proj.lora_up.weight": {
+  "shape": [
+   10240,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_ff_net_2.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_ff_net_2.lora_down.weight": {
+  "shape": [
+   16,
+   5120
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_0_ff_net_2.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn1_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn1_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn1_to_k.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn1_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn1_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn1_to_out_0.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn1_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn1_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn1_to_q.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn1_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn1_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn1_to_v.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn2_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn2_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn2_to_k.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn2_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn2_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn2_to_out_0.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn2_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn2_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn2_to_q.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn2_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn2_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_attn2_to_v.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_ff_net_0_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_ff_net_0_proj.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_ff_net_0_proj.lora_up.weight": {
+  "shape": [
+   10240,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_ff_net_2.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_ff_net_2.lora_down.weight": {
+  "shape": [
+   16,
+   5120
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_1_ff_net_2.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn1_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn1_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn1_to_k.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn1_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn1_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn1_to_out_0.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn1_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn1_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn1_to_q.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn1_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn1_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn1_to_v.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn2_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn2_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn2_to_k.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn2_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn2_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn2_to_out_0.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn2_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn2_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn2_to_q.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn2_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn2_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_attn2_to_v.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_ff_net_0_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_ff_net_0_proj.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_ff_net_0_proj.lora_up.weight": {
+  "shape": [
+   10240,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_ff_net_2.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_ff_net_2.lora_down.weight": {
+  "shape": [
+   16,
+   5120
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_2_ff_net_2.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn1_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn1_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn1_to_k.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn1_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn1_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn1_to_out_0.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn1_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn1_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn1_to_q.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn1_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn1_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn1_to_v.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn2_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn2_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn2_to_k.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn2_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn2_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn2_to_out_0.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn2_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn2_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn2_to_q.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_input_blocks_7_1_transformer_blocks_3_attn2_to_v.alpha": {
+  "shape": []
+ }
+}

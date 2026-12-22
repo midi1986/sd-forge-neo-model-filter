@@ -1,0 +1,1250 @@
+{
+ "lora_transformer_context_embedder.alpha": {
+  "shape": []
+ },
+ "lora_transformer_context_embedder.lora_down.weight": {
+  "shape": [
+   16,
+   4096
+  ]
+ },
+ "lora_transformer_context_embedder.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_norm_out_linear.alpha": {
+  "shape": []
+ },
+ "lora_transformer_norm_out_linear.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_norm_out_linear.lora_up.weight": {
+  "shape": [
+   6144,
+   16
+  ]
+ },
+ "lora_transformer_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_transformer_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_proj_out.lora_up.weight": {
+  "shape": [
+   64,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_0_attn_to_k.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_0_attn_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_0_attn_to_k.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_0_attn_to_q.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_0_attn_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_0_attn_to_q.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_0_attn_to_v.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_0_attn_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_0_attn_to_v.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_0_norm_linear.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_0_norm_linear.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_0_norm_linear.lora_up.weight": {
+  "shape": [
+   9216,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_0_proj_mlp.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_0_proj_mlp.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_0_proj_mlp.lora_up.weight": {
+  "shape": [
+   12288,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_0_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_0_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   15360
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_0_proj_out.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_10_attn_to_k.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_10_attn_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_10_attn_to_k.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_10_attn_to_q.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_10_attn_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_10_attn_to_q.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_10_attn_to_v.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_10_attn_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_10_attn_to_v.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_10_norm_linear.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_10_norm_linear.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_10_norm_linear.lora_up.weight": {
+  "shape": [
+   9216,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_10_proj_mlp.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_10_proj_mlp.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_10_proj_mlp.lora_up.weight": {
+  "shape": [
+   12288,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_10_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_10_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   15360
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_10_proj_out.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_11_attn_to_k.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_11_attn_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_11_attn_to_k.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_11_attn_to_q.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_11_attn_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_11_attn_to_q.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_11_attn_to_v.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_11_attn_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_11_attn_to_v.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_11_norm_linear.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_11_norm_linear.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_11_norm_linear.lora_up.weight": {
+  "shape": [
+   9216,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_11_proj_mlp.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_11_proj_mlp.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_11_proj_mlp.lora_up.weight": {
+  "shape": [
+   12288,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_11_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_11_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   15360
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_11_proj_out.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_12_attn_to_k.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_12_attn_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_12_attn_to_k.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_12_attn_to_q.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_12_attn_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_12_attn_to_q.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_12_attn_to_v.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_12_attn_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_12_attn_to_v.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_12_norm_linear.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_12_norm_linear.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_12_norm_linear.lora_up.weight": {
+  "shape": [
+   9216,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_12_proj_mlp.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_12_proj_mlp.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_12_proj_mlp.lora_up.weight": {
+  "shape": [
+   12288,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_12_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_12_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   15360
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_12_proj_out.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_13_attn_to_k.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_13_attn_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_13_attn_to_k.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_13_attn_to_q.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_13_attn_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_13_attn_to_q.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_13_attn_to_v.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_13_attn_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_13_attn_to_v.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_13_norm_linear.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_13_norm_linear.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_13_norm_linear.lora_up.weight": {
+  "shape": [
+   9216,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_13_proj_mlp.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_13_proj_mlp.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_13_proj_mlp.lora_up.weight": {
+  "shape": [
+   12288,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_13_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_13_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   15360
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_13_proj_out.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_14_attn_to_k.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_14_attn_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_14_attn_to_k.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_14_attn_to_q.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_14_attn_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_14_attn_to_q.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_14_attn_to_v.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_14_attn_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_14_attn_to_v.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_14_norm_linear.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_14_norm_linear.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_14_norm_linear.lora_up.weight": {
+  "shape": [
+   9216,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_14_proj_mlp.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_14_proj_mlp.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_14_proj_mlp.lora_up.weight": {
+  "shape": [
+   12288,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_14_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_14_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   15360
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_14_proj_out.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_15_attn_to_k.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_15_attn_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_15_attn_to_k.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_15_attn_to_q.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_15_attn_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_15_attn_to_q.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_15_attn_to_v.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_15_attn_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_15_attn_to_v.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_15_norm_linear.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_15_norm_linear.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_15_norm_linear.lora_up.weight": {
+  "shape": [
+   9216,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_15_proj_mlp.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_15_proj_mlp.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_15_proj_mlp.lora_up.weight": {
+  "shape": [
+   12288,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_15_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_15_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   15360
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_15_proj_out.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_16_attn_to_k.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_16_attn_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_16_attn_to_k.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_16_attn_to_q.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_16_attn_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_16_attn_to_q.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_16_attn_to_v.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_16_attn_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_16_attn_to_v.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_16_norm_linear.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_16_norm_linear.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_16_norm_linear.lora_up.weight": {
+  "shape": [
+   9216,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_16_proj_mlp.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_16_proj_mlp.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_16_proj_mlp.lora_up.weight": {
+  "shape": [
+   12288,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_16_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_16_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   15360
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_16_proj_out.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_17_attn_to_k.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_17_attn_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_17_attn_to_k.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_17_attn_to_q.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_17_attn_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_17_attn_to_q.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_17_attn_to_v.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_17_attn_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_17_attn_to_v.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_17_norm_linear.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_17_norm_linear.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_17_norm_linear.lora_up.weight": {
+  "shape": [
+   9216,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_17_proj_mlp.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_17_proj_mlp.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_17_proj_mlp.lora_up.weight": {
+  "shape": [
+   12288,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_17_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_17_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   15360
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_17_proj_out.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_18_attn_to_k.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_18_attn_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_18_attn_to_k.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_18_attn_to_q.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_18_attn_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_18_attn_to_q.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_18_attn_to_v.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_18_attn_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_18_attn_to_v.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_18_norm_linear.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_18_norm_linear.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_18_norm_linear.lora_up.weight": {
+  "shape": [
+   9216,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_18_proj_mlp.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_18_proj_mlp.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_18_proj_mlp.lora_up.weight": {
+  "shape": [
+   12288,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_18_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_18_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   15360
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_18_proj_out.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_19_attn_to_k.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_19_attn_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_19_attn_to_k.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_19_attn_to_q.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_19_attn_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_19_attn_to_q.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_19_attn_to_v.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_19_attn_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_19_attn_to_v.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_19_norm_linear.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_19_norm_linear.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_19_norm_linear.lora_up.weight": {
+  "shape": [
+   9216,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_19_proj_mlp.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_19_proj_mlp.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_19_proj_mlp.lora_up.weight": {
+  "shape": [
+   12288,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_19_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_19_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   15360
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_19_proj_out.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_1_attn_to_k.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_1_attn_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_1_attn_to_k.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_1_attn_to_q.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_1_attn_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_1_attn_to_q.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_1_attn_to_v.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_1_attn_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_1_attn_to_v.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_1_norm_linear.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_1_norm_linear.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_1_norm_linear.lora_up.weight": {
+  "shape": [
+   9216,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_1_proj_mlp.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_1_proj_mlp.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_1_proj_mlp.lora_up.weight": {
+  "shape": [
+   12288,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_1_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_1_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   15360
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_1_proj_out.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_20_attn_to_k.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_20_attn_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_20_attn_to_k.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_20_attn_to_q.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_20_attn_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_20_attn_to_q.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_20_attn_to_v.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_20_attn_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_20_attn_to_v.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_20_norm_linear.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_20_norm_linear.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_20_norm_linear.lora_up.weight": {
+  "shape": [
+   9216,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_20_proj_mlp.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_20_proj_mlp.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_20_proj_mlp.lora_up.weight": {
+  "shape": [
+   12288,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_20_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_20_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   15360
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_20_proj_out.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_21_attn_to_k.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_21_attn_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_21_attn_to_k.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_21_attn_to_q.alpha": {
+  "shape": []
+ },
+ "lora_transformer_single_transformer_blocks_21_attn_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   3072
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_21_attn_to_q.lora_up.weight": {
+  "shape": [
+   3072,
+   16
+  ]
+ },
+ "lora_transformer_single_transformer_blocks_21_attn_to_v.alpha": {
+  "shape": []
+ }
+}

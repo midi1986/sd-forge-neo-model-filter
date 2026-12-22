@@ -1,0 +1,1502 @@
+{
+ "diffusion_model.blocks.0.adaln_modulation_cross_attn.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.0.adaln_modulation_cross_attn.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.0.adaln_modulation_cross_attn.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.0.adaln_modulation_cross_attn.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.0.adaln_modulation_mlp.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.0.adaln_modulation_mlp.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.0.adaln_modulation_mlp.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.0.adaln_modulation_mlp.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.0.adaln_modulation_self_attn.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.0.adaln_modulation_self_attn.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.0.adaln_modulation_self_attn.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.0.adaln_modulation_self_attn.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.0.cross_attn.k_proj.lora_A.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "diffusion_model.blocks.0.cross_attn.k_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.0.cross_attn.output_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.0.cross_attn.output_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.0.cross_attn.q_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.0.cross_attn.q_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.0.cross_attn.v_proj.lora_A.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "diffusion_model.blocks.0.cross_attn.v_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.0.mlp.layer1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.0.mlp.layer1.lora_B.weight": {
+  "shape": [
+   8192,
+   32
+  ]
+ },
+ "diffusion_model.blocks.0.mlp.layer2.lora_A.weight": {
+  "shape": [
+   32,
+   8192
+  ]
+ },
+ "diffusion_model.blocks.0.mlp.layer2.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.0.self_attn.k_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.0.self_attn.k_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.0.self_attn.output_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.0.self_attn.output_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.0.self_attn.q_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.0.self_attn.q_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.0.self_attn.v_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.0.self_attn.v_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.1.adaln_modulation_cross_attn.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.1.adaln_modulation_cross_attn.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.1.adaln_modulation_cross_attn.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.1.adaln_modulation_cross_attn.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.1.adaln_modulation_mlp.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.1.adaln_modulation_mlp.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.1.adaln_modulation_mlp.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.1.adaln_modulation_mlp.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.1.adaln_modulation_self_attn.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.1.adaln_modulation_self_attn.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.1.adaln_modulation_self_attn.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.1.adaln_modulation_self_attn.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.1.cross_attn.k_proj.lora_A.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "diffusion_model.blocks.1.cross_attn.k_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.1.cross_attn.output_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.1.cross_attn.output_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.1.cross_attn.q_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.1.cross_attn.q_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.1.cross_attn.v_proj.lora_A.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "diffusion_model.blocks.1.cross_attn.v_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.1.mlp.layer1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.1.mlp.layer1.lora_B.weight": {
+  "shape": [
+   8192,
+   32
+  ]
+ },
+ "diffusion_model.blocks.1.mlp.layer2.lora_A.weight": {
+  "shape": [
+   32,
+   8192
+  ]
+ },
+ "diffusion_model.blocks.1.mlp.layer2.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.1.self_attn.k_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.1.self_attn.k_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.1.self_attn.output_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.1.self_attn.output_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.1.self_attn.q_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.1.self_attn.q_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.1.self_attn.v_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.1.self_attn.v_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.10.adaln_modulation_cross_attn.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.10.adaln_modulation_cross_attn.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.10.adaln_modulation_cross_attn.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.10.adaln_modulation_cross_attn.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.10.adaln_modulation_mlp.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.10.adaln_modulation_mlp.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.10.adaln_modulation_mlp.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.10.adaln_modulation_mlp.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.10.adaln_modulation_self_attn.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.10.adaln_modulation_self_attn.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.10.adaln_modulation_self_attn.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.10.adaln_modulation_self_attn.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.10.cross_attn.k_proj.lora_A.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "diffusion_model.blocks.10.cross_attn.k_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.10.cross_attn.output_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.10.cross_attn.output_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.10.cross_attn.q_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.10.cross_attn.q_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.10.cross_attn.v_proj.lora_A.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "diffusion_model.blocks.10.cross_attn.v_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.10.mlp.layer1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.10.mlp.layer1.lora_B.weight": {
+  "shape": [
+   8192,
+   32
+  ]
+ },
+ "diffusion_model.blocks.10.mlp.layer2.lora_A.weight": {
+  "shape": [
+   32,
+   8192
+  ]
+ },
+ "diffusion_model.blocks.10.mlp.layer2.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.10.self_attn.k_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.10.self_attn.k_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.10.self_attn.output_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.10.self_attn.output_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.10.self_attn.q_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.10.self_attn.q_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.10.self_attn.v_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.10.self_attn.v_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.11.adaln_modulation_cross_attn.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.11.adaln_modulation_cross_attn.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.11.adaln_modulation_cross_attn.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.11.adaln_modulation_cross_attn.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.11.adaln_modulation_mlp.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.11.adaln_modulation_mlp.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.11.adaln_modulation_mlp.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.11.adaln_modulation_mlp.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.11.adaln_modulation_self_attn.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.11.adaln_modulation_self_attn.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.11.adaln_modulation_self_attn.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.11.adaln_modulation_self_attn.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.11.cross_attn.k_proj.lora_A.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "diffusion_model.blocks.11.cross_attn.k_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.11.cross_attn.output_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.11.cross_attn.output_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.11.cross_attn.q_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.11.cross_attn.q_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.11.cross_attn.v_proj.lora_A.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "diffusion_model.blocks.11.cross_attn.v_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.11.mlp.layer1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.11.mlp.layer1.lora_B.weight": {
+  "shape": [
+   8192,
+   32
+  ]
+ },
+ "diffusion_model.blocks.11.mlp.layer2.lora_A.weight": {
+  "shape": [
+   32,
+   8192
+  ]
+ },
+ "diffusion_model.blocks.11.mlp.layer2.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.11.self_attn.k_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.11.self_attn.k_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.11.self_attn.output_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.11.self_attn.output_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.11.self_attn.q_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.11.self_attn.q_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.11.self_attn.v_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.11.self_attn.v_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.12.adaln_modulation_cross_attn.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.12.adaln_modulation_cross_attn.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.12.adaln_modulation_cross_attn.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.12.adaln_modulation_cross_attn.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.12.adaln_modulation_mlp.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.12.adaln_modulation_mlp.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.12.adaln_modulation_mlp.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.12.adaln_modulation_mlp.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.12.adaln_modulation_self_attn.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.12.adaln_modulation_self_attn.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.12.adaln_modulation_self_attn.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.12.adaln_modulation_self_attn.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.12.cross_attn.k_proj.lora_A.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "diffusion_model.blocks.12.cross_attn.k_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.12.cross_attn.output_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.12.cross_attn.output_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.12.cross_attn.q_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.12.cross_attn.q_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.12.cross_attn.v_proj.lora_A.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "diffusion_model.blocks.12.cross_attn.v_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.12.mlp.layer1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.12.mlp.layer1.lora_B.weight": {
+  "shape": [
+   8192,
+   32
+  ]
+ },
+ "diffusion_model.blocks.12.mlp.layer2.lora_A.weight": {
+  "shape": [
+   32,
+   8192
+  ]
+ },
+ "diffusion_model.blocks.12.mlp.layer2.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.12.self_attn.k_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.12.self_attn.k_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.12.self_attn.output_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.12.self_attn.output_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.12.self_attn.q_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.12.self_attn.q_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.12.self_attn.v_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.12.self_attn.v_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.13.adaln_modulation_cross_attn.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.13.adaln_modulation_cross_attn.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.13.adaln_modulation_cross_attn.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.13.adaln_modulation_cross_attn.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.13.adaln_modulation_mlp.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.13.adaln_modulation_mlp.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.13.adaln_modulation_mlp.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.13.adaln_modulation_mlp.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.13.adaln_modulation_self_attn.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.13.adaln_modulation_self_attn.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.13.adaln_modulation_self_attn.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.13.adaln_modulation_self_attn.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.13.cross_attn.k_proj.lora_A.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "diffusion_model.blocks.13.cross_attn.k_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.13.cross_attn.output_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.13.cross_attn.output_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.13.cross_attn.q_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.13.cross_attn.q_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.13.cross_attn.v_proj.lora_A.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "diffusion_model.blocks.13.cross_attn.v_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.13.mlp.layer1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.13.mlp.layer1.lora_B.weight": {
+  "shape": [
+   8192,
+   32
+  ]
+ },
+ "diffusion_model.blocks.13.mlp.layer2.lora_A.weight": {
+  "shape": [
+   32,
+   8192
+  ]
+ },
+ "diffusion_model.blocks.13.mlp.layer2.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.13.self_attn.k_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.13.self_attn.k_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.13.self_attn.output_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.13.self_attn.output_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.13.self_attn.q_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.13.self_attn.q_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.13.self_attn.v_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.13.self_attn.v_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.14.adaln_modulation_cross_attn.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.14.adaln_modulation_cross_attn.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.14.adaln_modulation_cross_attn.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.14.adaln_modulation_cross_attn.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.14.adaln_modulation_mlp.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.14.adaln_modulation_mlp.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.14.adaln_modulation_mlp.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.14.adaln_modulation_mlp.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.14.adaln_modulation_self_attn.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.14.adaln_modulation_self_attn.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.14.adaln_modulation_self_attn.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.14.adaln_modulation_self_attn.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.14.cross_attn.k_proj.lora_A.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "diffusion_model.blocks.14.cross_attn.k_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.14.cross_attn.output_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.14.cross_attn.output_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.14.cross_attn.q_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.14.cross_attn.q_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.14.cross_attn.v_proj.lora_A.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "diffusion_model.blocks.14.cross_attn.v_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.14.mlp.layer1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.14.mlp.layer1.lora_B.weight": {
+  "shape": [
+   8192,
+   32
+  ]
+ },
+ "diffusion_model.blocks.14.mlp.layer2.lora_A.weight": {
+  "shape": [
+   32,
+   8192
+  ]
+ },
+ "diffusion_model.blocks.14.mlp.layer2.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.14.self_attn.k_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.14.self_attn.k_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.14.self_attn.output_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.14.self_attn.output_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.14.self_attn.q_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.14.self_attn.q_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.14.self_attn.v_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.14.self_attn.v_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.15.adaln_modulation_cross_attn.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.15.adaln_modulation_cross_attn.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.15.adaln_modulation_cross_attn.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.15.adaln_modulation_cross_attn.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.15.adaln_modulation_mlp.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.15.adaln_modulation_mlp.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.15.adaln_modulation_mlp.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.15.adaln_modulation_mlp.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.15.adaln_modulation_self_attn.1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.15.adaln_modulation_self_attn.1.lora_B.weight": {
+  "shape": [
+   256,
+   32
+  ]
+ },
+ "diffusion_model.blocks.15.adaln_modulation_self_attn.2.lora_A.weight": {
+  "shape": [
+   32,
+   256
+  ]
+ },
+ "diffusion_model.blocks.15.adaln_modulation_self_attn.2.lora_B.weight": {
+  "shape": [
+   6144,
+   32
+  ]
+ },
+ "diffusion_model.blocks.15.cross_attn.k_proj.lora_A.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "diffusion_model.blocks.15.cross_attn.k_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.15.cross_attn.output_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.15.cross_attn.output_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.15.cross_attn.q_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.15.cross_attn.q_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.15.cross_attn.v_proj.lora_A.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "diffusion_model.blocks.15.cross_attn.v_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.15.mlp.layer1.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.15.mlp.layer1.lora_B.weight": {
+  "shape": [
+   8192,
+   32
+  ]
+ },
+ "diffusion_model.blocks.15.mlp.layer2.lora_A.weight": {
+  "shape": [
+   32,
+   8192
+  ]
+ },
+ "diffusion_model.blocks.15.mlp.layer2.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "diffusion_model.blocks.15.self_attn.k_proj.lora_A.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "diffusion_model.blocks.15.self_attn.k_proj.lora_B.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ }
+}

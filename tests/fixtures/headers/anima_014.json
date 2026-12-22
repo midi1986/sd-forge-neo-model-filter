@@ -1,0 +1,1250 @@
+{
+ "lora_unet_blocks_0_cross_attn_k_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_0_cross_attn_k_proj.lora_down.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "lora_unet_blocks_0_cross_attn_k_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_0_cross_attn_output_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_0_cross_attn_output_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_0_cross_attn_output_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_0_cross_attn_q_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_0_cross_attn_q_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_0_cross_attn_q_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_0_cross_attn_v_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_0_cross_attn_v_proj.lora_down.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "lora_unet_blocks_0_cross_attn_v_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_0_mlp_layer1.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_0_mlp_layer1.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_0_mlp_layer1.lora_up.weight": {
+  "shape": [
+   8192,
+   32
+  ]
+ },
+ "lora_unet_blocks_0_mlp_layer2.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_0_mlp_layer2.lora_down.weight": {
+  "shape": [
+   32,
+   8192
+  ]
+ },
+ "lora_unet_blocks_0_mlp_layer2.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_0_self_attn_k_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_0_self_attn_k_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_0_self_attn_k_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_0_self_attn_output_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_0_self_attn_output_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_0_self_attn_output_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_0_self_attn_q_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_0_self_attn_q_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_0_self_attn_q_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_0_self_attn_v_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_0_self_attn_v_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_0_self_attn_v_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_10_cross_attn_k_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_10_cross_attn_k_proj.lora_down.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "lora_unet_blocks_10_cross_attn_k_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_10_cross_attn_output_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_10_cross_attn_output_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_10_cross_attn_output_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_10_cross_attn_q_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_10_cross_attn_q_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_10_cross_attn_q_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_10_cross_attn_v_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_10_cross_attn_v_proj.lora_down.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "lora_unet_blocks_10_cross_attn_v_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_10_mlp_layer1.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_10_mlp_layer1.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_10_mlp_layer1.lora_up.weight": {
+  "shape": [
+   8192,
+   32
+  ]
+ },
+ "lora_unet_blocks_10_mlp_layer2.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_10_mlp_layer2.lora_down.weight": {
+  "shape": [
+   32,
+   8192
+  ]
+ },
+ "lora_unet_blocks_10_mlp_layer2.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_10_self_attn_k_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_10_self_attn_k_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_10_self_attn_k_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_10_self_attn_output_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_10_self_attn_output_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_10_self_attn_output_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_10_self_attn_q_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_10_self_attn_q_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_10_self_attn_q_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_10_self_attn_v_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_10_self_attn_v_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_10_self_attn_v_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_11_cross_attn_k_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_11_cross_attn_k_proj.lora_down.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "lora_unet_blocks_11_cross_attn_k_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_11_cross_attn_output_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_11_cross_attn_output_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_11_cross_attn_output_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_11_cross_attn_q_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_11_cross_attn_q_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_11_cross_attn_q_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_11_cross_attn_v_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_11_cross_attn_v_proj.lora_down.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "lora_unet_blocks_11_cross_attn_v_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_11_mlp_layer1.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_11_mlp_layer1.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_11_mlp_layer1.lora_up.weight": {
+  "shape": [
+   8192,
+   32
+  ]
+ },
+ "lora_unet_blocks_11_mlp_layer2.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_11_mlp_layer2.lora_down.weight": {
+  "shape": [
+   32,
+   8192
+  ]
+ },
+ "lora_unet_blocks_11_mlp_layer2.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_11_self_attn_k_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_11_self_attn_k_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_11_self_attn_k_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_11_self_attn_output_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_11_self_attn_output_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_11_self_attn_output_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_11_self_attn_q_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_11_self_attn_q_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_11_self_attn_q_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_11_self_attn_v_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_11_self_attn_v_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_11_self_attn_v_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_12_cross_attn_k_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_12_cross_attn_k_proj.lora_down.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "lora_unet_blocks_12_cross_attn_k_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_12_cross_attn_output_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_12_cross_attn_output_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_12_cross_attn_output_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_12_cross_attn_q_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_12_cross_attn_q_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_12_cross_attn_q_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_12_cross_attn_v_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_12_cross_attn_v_proj.lora_down.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "lora_unet_blocks_12_cross_attn_v_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_12_mlp_layer1.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_12_mlp_layer1.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_12_mlp_layer1.lora_up.weight": {
+  "shape": [
+   8192,
+   32
+  ]
+ },
+ "lora_unet_blocks_12_mlp_layer2.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_12_mlp_layer2.lora_down.weight": {
+  "shape": [
+   32,
+   8192
+  ]
+ },
+ "lora_unet_blocks_12_mlp_layer2.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_12_self_attn_k_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_12_self_attn_k_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_12_self_attn_k_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_12_self_attn_output_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_12_self_attn_output_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_12_self_attn_output_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_12_self_attn_q_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_12_self_attn_q_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_12_self_attn_q_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_12_self_attn_v_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_12_self_attn_v_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_12_self_attn_v_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_13_cross_attn_k_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_13_cross_attn_k_proj.lora_down.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "lora_unet_blocks_13_cross_attn_k_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_13_cross_attn_output_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_13_cross_attn_output_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_13_cross_attn_output_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_13_cross_attn_q_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_13_cross_attn_q_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_13_cross_attn_q_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_13_cross_attn_v_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_13_cross_attn_v_proj.lora_down.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "lora_unet_blocks_13_cross_attn_v_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_13_mlp_layer1.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_13_mlp_layer1.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_13_mlp_layer1.lora_up.weight": {
+  "shape": [
+   8192,
+   32
+  ]
+ },
+ "lora_unet_blocks_13_mlp_layer2.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_13_mlp_layer2.lora_down.weight": {
+  "shape": [
+   32,
+   8192
+  ]
+ },
+ "lora_unet_blocks_13_mlp_layer2.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_13_self_attn_k_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_13_self_attn_k_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_13_self_attn_k_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_13_self_attn_output_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_13_self_attn_output_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_13_self_attn_output_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_13_self_attn_q_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_13_self_attn_q_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_13_self_attn_q_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_13_self_attn_v_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_13_self_attn_v_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_13_self_attn_v_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_14_cross_attn_k_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_14_cross_attn_k_proj.lora_down.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "lora_unet_blocks_14_cross_attn_k_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_14_cross_attn_output_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_14_cross_attn_output_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_14_cross_attn_output_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_14_cross_attn_q_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_14_cross_attn_q_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_14_cross_attn_q_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_14_cross_attn_v_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_14_cross_attn_v_proj.lora_down.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "lora_unet_blocks_14_cross_attn_v_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_14_mlp_layer1.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_14_mlp_layer1.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_14_mlp_layer1.lora_up.weight": {
+  "shape": [
+   8192,
+   32
+  ]
+ },
+ "lora_unet_blocks_14_mlp_layer2.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_14_mlp_layer2.lora_down.weight": {
+  "shape": [
+   32,
+   8192
+  ]
+ },
+ "lora_unet_blocks_14_mlp_layer2.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_14_self_attn_k_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_14_self_attn_k_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_14_self_attn_k_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_14_self_attn_output_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_14_self_attn_output_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_14_self_attn_output_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_14_self_attn_q_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_14_self_attn_q_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_14_self_attn_q_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_14_self_attn_v_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_14_self_attn_v_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_14_self_attn_v_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_15_cross_attn_k_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_15_cross_attn_k_proj.lora_down.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "lora_unet_blocks_15_cross_attn_k_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_15_cross_attn_output_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_15_cross_attn_output_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_15_cross_attn_output_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_15_cross_attn_q_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_15_cross_attn_q_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_15_cross_attn_q_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_15_cross_attn_v_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_15_cross_attn_v_proj.lora_down.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "lora_unet_blocks_15_cross_attn_v_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_15_mlp_layer1.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_15_mlp_layer1.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_15_mlp_layer1.lora_up.weight": {
+  "shape": [
+   8192,
+   32
+  ]
+ },
+ "lora_unet_blocks_15_mlp_layer2.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_15_mlp_layer2.lora_down.weight": {
+  "shape": [
+   32,
+   8192
+  ]
+ },
+ "lora_unet_blocks_15_mlp_layer2.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_15_self_attn_k_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_15_self_attn_k_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_15_self_attn_k_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_15_self_attn_output_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_15_self_attn_output_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_15_self_attn_output_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_15_self_attn_q_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_15_self_attn_q_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_15_self_attn_q_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_15_self_attn_v_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_15_self_attn_v_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_15_self_attn_v_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_16_cross_attn_k_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_16_cross_attn_k_proj.lora_down.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "lora_unet_blocks_16_cross_attn_k_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_16_cross_attn_output_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_16_cross_attn_output_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_16_cross_attn_output_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_16_cross_attn_q_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_16_cross_attn_q_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_16_cross_attn_q_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_16_cross_attn_v_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_16_cross_attn_v_proj.lora_down.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "lora_unet_blocks_16_cross_attn_v_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_16_mlp_layer1.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_16_mlp_layer1.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_16_mlp_layer1.lora_up.weight": {
+  "shape": [
+   8192,
+   32
+  ]
+ },
+ "lora_unet_blocks_16_mlp_layer2.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_16_mlp_layer2.lora_down.weight": {
+  "shape": [
+   32,
+   8192
+  ]
+ },
+ "lora_unet_blocks_16_mlp_layer2.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_16_self_attn_k_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_16_self_attn_k_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_16_self_attn_k_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_16_self_attn_output_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_16_self_attn_output_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_16_self_attn_output_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_16_self_attn_q_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_16_self_attn_q_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_16_self_attn_q_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_16_self_attn_v_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_16_self_attn_v_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_16_self_attn_v_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_17_cross_attn_k_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_17_cross_attn_k_proj.lora_down.weight": {
+  "shape": [
+   32,
+   1024
+  ]
+ },
+ "lora_unet_blocks_17_cross_attn_k_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_17_cross_attn_output_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_17_cross_attn_output_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_17_cross_attn_output_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_17_cross_attn_q_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_blocks_17_cross_attn_q_proj.lora_down.weight": {
+  "shape": [
+   32,
+   2048
+  ]
+ },
+ "lora_unet_blocks_17_cross_attn_q_proj.lora_up.weight": {
+  "shape": [
+   2048,
+   32
+  ]
+ },
+ "lora_unet_blocks_17_cross_attn_v_proj.alpha": {
+  "shape": []
+ }
+}

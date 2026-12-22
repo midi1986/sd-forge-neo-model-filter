@@ -1,0 +1,1250 @@
+{
+ "lora_te1_text_model_encoder_layers_0_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_0_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   768
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_0_mlp_fc1.lora_up.weight": {
+  "shape": [
+   3072,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_0_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_0_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   3072
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_0_mlp_fc2.lora_up.weight": {
+  "shape": [
+   768,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_10_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_10_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   768
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_10_mlp_fc1.lora_up.weight": {
+  "shape": [
+   3072,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_10_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_10_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   3072
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_10_mlp_fc2.lora_up.weight": {
+  "shape": [
+   768,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_11_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_11_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   768
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_11_mlp_fc1.lora_up.weight": {
+  "shape": [
+   3072,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_11_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_11_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   3072
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_11_mlp_fc2.lora_up.weight": {
+  "shape": [
+   768,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_1_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_1_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   768
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_1_mlp_fc1.lora_up.weight": {
+  "shape": [
+   3072,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_1_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_1_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   3072
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_1_mlp_fc2.lora_up.weight": {
+  "shape": [
+   768,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_2_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_2_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   768
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_2_mlp_fc1.lora_up.weight": {
+  "shape": [
+   3072,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_2_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_2_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   3072
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_2_mlp_fc2.lora_up.weight": {
+  "shape": [
+   768,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_3_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_3_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   768
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_3_mlp_fc1.lora_up.weight": {
+  "shape": [
+   3072,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_3_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_3_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   3072
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_3_mlp_fc2.lora_up.weight": {
+  "shape": [
+   768,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_4_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_4_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   768
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_4_mlp_fc1.lora_up.weight": {
+  "shape": [
+   3072,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_4_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_4_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   3072
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_4_mlp_fc2.lora_up.weight": {
+  "shape": [
+   768,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_5_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_5_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   768
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_5_mlp_fc1.lora_up.weight": {
+  "shape": [
+   3072,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_5_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_5_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   3072
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_5_mlp_fc2.lora_up.weight": {
+  "shape": [
+   768,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_6_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_6_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   768
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_6_mlp_fc1.lora_up.weight": {
+  "shape": [
+   3072,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_6_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_6_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   3072
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_6_mlp_fc2.lora_up.weight": {
+  "shape": [
+   768,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_7_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_7_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   768
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_7_mlp_fc1.lora_up.weight": {
+  "shape": [
+   3072,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_7_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_7_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   3072
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_7_mlp_fc2.lora_up.weight": {
+  "shape": [
+   768,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_8_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_8_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   768
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_8_mlp_fc1.lora_up.weight": {
+  "shape": [
+   3072,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_8_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_8_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   3072
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_8_mlp_fc2.lora_up.weight": {
+  "shape": [
+   768,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_9_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_9_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   768
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_9_mlp_fc1.lora_up.weight": {
+  "shape": [
+   3072,
+   8
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_9_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te1_text_model_encoder_layers_9_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   3072
+  ]
+ },
+ "lora_te1_text_model_encoder_layers_9_mlp_fc2.lora_up.weight": {
+  "shape": [
+   768,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_0_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_0_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_0_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_0_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_0_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_0_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_10_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_10_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_10_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_10_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_10_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_10_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_11_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_11_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_11_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_11_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_11_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_11_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_12_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_12_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_12_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_12_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_12_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_12_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_13_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_13_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_13_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_13_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_13_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_13_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_14_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_14_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_14_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_14_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_14_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_14_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_15_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_15_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_15_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_15_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_15_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_15_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_16_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_16_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_16_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_16_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_16_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_16_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_17_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_17_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_17_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_17_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_17_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_17_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_18_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_18_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_18_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_18_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_18_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_18_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_19_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_19_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_19_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_19_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_19_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_19_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_1_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_1_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_1_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_1_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_1_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_1_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_20_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_20_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_20_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_20_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_20_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_20_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_21_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_21_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_21_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_21_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_21_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_21_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_22_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_22_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_22_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_22_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_22_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_22_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_23_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_23_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_23_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_23_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_23_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_23_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_24_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_24_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_24_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_24_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_24_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_24_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_25_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_25_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_25_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_25_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_25_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_25_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_26_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_26_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_26_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_26_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_26_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_26_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_27_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_27_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_27_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_27_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_27_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_27_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_28_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_28_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_28_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_28_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_28_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_28_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_29_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_29_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_29_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_29_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_29_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_29_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_2_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_2_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_2_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_2_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_2_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_2_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_30_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_30_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_30_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_30_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_30_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_30_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_31_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_31_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_31_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_31_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_31_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_31_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_3_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_3_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_3_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_3_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_3_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_3_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_4_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_4_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_4_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_4_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_4_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_4_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_5_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_5_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_5_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_5_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_5_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_5_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_6_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_6_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_6_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_6_mlp_fc2.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_6_mlp_fc2.lora_down.weight": {
+  "shape": [
+   8,
+   5120
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_6_mlp_fc2.lora_up.weight": {
+  "shape": [
+   1280,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_7_mlp_fc1.alpha": {
+  "shape": []
+ },
+ "lora_te2_text_model_encoder_layers_7_mlp_fc1.lora_down.weight": {
+  "shape": [
+   8,
+   1280
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_7_mlp_fc1.lora_up.weight": {
+  "shape": [
+   5120,
+   8
+  ]
+ },
+ "lora_te2_text_model_encoder_layers_7_mlp_fc2.alpha": {
+  "shape": []
+ }
+}

@@ -1,0 +1,325 @@
+/* Let the browser skip layout and paint for cards that are scrolled out
+   of view. Opening a pane with some 1500 LoRAs then takes well under half
+   the time. Safe because the host gives every card a fixed size and clips
+   its contents, so a skipped card occupies exactly the same space. */
+.extra-network-pane .extra-network-cards > .card {
+    content-visibility: auto;
+    contain-intrinsic-size: 16rem 24rem;
+}
+
+.card.model-filter-dim {
+    opacity: var(--model-filter-dim-opacity, 0.35);
+    filter: grayscale(60%);
+    transition: opacity 0.15s ease-in-out;
+}
+
+.card.model-filter-dim:hover {
+    opacity: 1;
+    filter: none;
+}
+
+.card.model-filter-related {
+    opacity: var(--model-filter-related-opacity, 0.7);
+    transition: opacity 0.15s ease-in-out;
+}
+
+.card.model-filter-related:hover {
+    opacity: 1;
+}
+
+/* A card the filter chips have filtered out. Its own class, not the
+   host's "hidden", so the host's search box and the chips compose. */
+.card.model-filter-hidden {
+    display: none !important;
+}
+
+/* What the detection found, in the card's top-left corner. */
+.card .model-filter-badge {
+    position: absolute;
+    top: 0.35rem;
+    left: 0.35rem;
+    z-index: 1;
+    padding: 0.05rem 0.45rem;
+    border-radius: 0.6rem;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(70, 70, 70, 0.85);
+    cursor: help;
+    white-space: nowrap;
+}
+
+.card .model-filter-badge:hover {
+    outline: 1px solid #fff;
+}
+
+.card .model-filter-badge[data-family="xl"] { background: rgba(37, 99, 160, 0.9); }
+.card .model-filter-badge[data-family="flux"] { background: rgba(140, 70, 160, 0.9); }
+.card .model-filter-badge[data-family="sd"] { background: rgba(40, 125, 80, 0.9); }
+.card .model-filter-badge[data-family="anima"] { background: rgba(175, 95, 30, 0.9); }
+.card .model-filter-badge[data-family="unknown"] { background: rgba(90, 90, 90, 0.85); }
+
+/* Filter chips and the progress line, at the top of a model pane. */
+.model-filter-bar {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.5rem;
+}
+
+/* Selectors carry the bar on purpose: the host's theme styles bare
+   `button` elements, and a single class does not outrank it. */
+.model-filter-bar button.model-filter-chip {
+    margin: 0;
+    padding: 0.15rem 0.7rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border-color-primary, #888);
+    background: var(--button-secondary-background-fill, transparent);
+    color: var(--button-secondary-text-color, inherit);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.model-filter-bar button.model-filter-chip:hover {
+    border-color: var(--color-accent, #f60);
+}
+
+.model-filter-bar button.model-filter-chip.model-filter-chip-active {
+    background: var(--color-accent, #f60);
+    border-color: var(--color-accent, #f60);
+    color: #fff;
+}
+
+.model-filter-status {
+    margin-left: auto;
+    font-size: 0.8rem;
+    opacity: 0.75;
+    white-space: nowrap;
+}
+
+.model-filter-status:empty {
+    display: none;
+}
+
+/* Next to the checkpoint dropdown: the same progress text, visible from
+   any tab. */
+#model-filter-global-status {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.35rem;
+    min-width: 13rem;
+    margin-left: 0.5rem;
+    align-self: stretch;
+}
+
+#model-filter-global-status .model-filter-global-label {
+    font-size: var(--block-title-text-size, 0.9rem);
+    font-weight: var(--block-title-text-weight, 400);
+    color: var(--block-title-text-color, inherit);
+    line-height: 1.4;
+}
+
+#model-filter-global-status .model-filter-global-value {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+#model-filter-global-status .model-filter-global-track {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border-color-primary, rgba(128, 128, 128, 0.4));
+    overflow: hidden;
+}
+
+#model-filter-global-status .model-filter-global-fill {
+    height: 100%;
+    width: 0;
+    background: var(--color-accent, #f60);
+    transition: width 0.4s ease;
+}
+
+/* What is known about one model, opened from its badge. */
+/* --- settings page ------------------------------------------------------- */
+
+/* Explanations below the label instead of squeezed in beside it. */
+#settings_model_filter .gradio-checkbox label {
+    flex-wrap: wrap;
+}
+
+#settings_model_filter .gradio-checkbox .settings-comment {
+    flex-basis: 100%;
+    padding-left: 1.5rem;
+}
+
+#settings_model_filter span .settings-comment {
+    display: block;
+}
+
+#settings_model_filter .model-filter-action {
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    margin-top: 0.9rem;
+}
+
+#settings_model_filter .model-filter-action button {
+    flex: 0 0 auto;
+    min-width: 10rem;
+    padding: 0.4rem 1rem;
+    font-size: 0.95rem;
+}
+
+#settings_model_filter .model-filter-action-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* Gradio puts the class on the block and again on its content. */
+#settings_model_filter .block.model-filter-action-text {
+    opacity: 0.75;
+}
+
+#settings_model_filter .block.settings-info {
+    margin-top: 1.25rem;
+}
+
+.model-filter-popup {
+    position: fixed;
+    z-index: 2000;
+    box-sizing: border-box;
+    /* Its natural width even at the right edge; the script moves it in. */
+    width: max-content;
+    max-width: min(28rem, calc(100vw - 16px));
+    max-height: calc(100vh - 16px);
+    overflow-y: auto;
+    padding: 0.7rem 0.8rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color-primary, #888);
+    background: var(--background-fill-primary, #1f2937);
+    color: var(--body-text-color, #eee);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.model-filter-popup .model-filter-popup-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+}
+
+.model-filter-popup .model-filter-popup-row {
+    margin: 0.15rem 0;
+    overflow-wrap: anywhere;
+}
+
+.model-filter-popup .model-filter-popup-words {
+    max-height: 7rem;
+    overflow-y: auto;
+}
+
+.model-filter-popup .model-filter-popup-fact {
+    padding-left: 0.9rem;
+    position: relative;
+}
+
+.model-filter-popup .model-filter-popup-fact::before {
+    content: "•";
+    position: absolute;
+    left: 0.15rem;
+    opacity: 0.7;
+}
+
+:is(.model-filter-popup, .model-filter-bulk) .model-filter-popup-note {
+    margin: 0.4rem 0;
+    padding: 0.1rem 0 0.1rem 0.6rem;
+    border-left: 3px solid #d97706;
+}
+
+.model-filter-popup .model-filter-popup-heading {
+    margin-top: 0.6rem;
+    opacity: 0.75;
+}
+
+.model-filter-popup a.model-filter-popup-link {
+    display: inline-block;
+    margin: 0.15rem 0;
+    color: var(--link-text-color, #6cf);
+    text-decoration: underline;
+}
+
+:is(.model-filter-popup, .model-filter-bulk) .model-filter-popup-choices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+}
+
+:is(.model-filter-popup, .model-filter-bulk) button {
+    margin: 0;
+    padding: 0.15rem 0.7rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border-color-primary, #888);
+    background: var(--button-secondary-background-fill, transparent);
+    color: var(--button-secondary-text-color, inherit);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+:is(.model-filter-popup, .model-filter-bulk) button:hover {
+    border-color: var(--color-accent, #f60);
+}
+
+.model-filter-popup button.model-filter-chip-active {
+    background: var(--color-accent, #f60);
+    border-color: var(--color-accent, #f60);
+    color: #fff;
+}
+
+.model-filter-popup .model-filter-popup-delete-area {
+    margin-top: 0.7rem;
+}
+
+:is(.model-filter-popup, .model-filter-bulk) button.model-filter-popup-delete {
+    border-color: #dc2626;
+    color: #dc2626;
+}
+
+:is(.model-filter-popup, .model-filter-bulk) button.model-filter-popup-delete:hover:not(:disabled) {
+    background: #dc2626;
+    color: #fff;
+}
+
+:is(.model-filter-popup, .model-filter-bulk) button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.model-filter-popup button.model-filter-popup-copy {
+    margin-top: 0.25rem;
+}
+
+/* --- deleting every LoRA shown: the bar below the list ------------------ */
+
+.model-filter-bulk {
+    flex: 0 0 auto;
+    padding: 0.5rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.model-filter-bulk .model-filter-bulk-list {
+    max-height: 9rem;
+    overflow-y: auto;
+    margin: 0.4rem 0;
+    opacity: 0.8;
+    overflow-wrap: anywhere;
+}

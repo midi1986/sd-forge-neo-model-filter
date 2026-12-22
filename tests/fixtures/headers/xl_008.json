@@ -1,0 +1,1302 @@
+{
+ "lora_unet_add_embedding_linear_1.alpha": {
+  "shape": []
+ },
+ "lora_unet_add_embedding_linear_1.lora_down.weight": {
+  "shape": [
+   16,
+   2816
+  ]
+ },
+ "lora_unet_add_embedding_linear_1.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_add_embedding_linear_2.alpha": {
+  "shape": []
+ },
+ "lora_unet_add_embedding_linear_2.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_add_embedding_linear_2.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_conv_in.alpha": {
+  "shape": []
+ },
+ "lora_unet_conv_in.lora_down.weight": {
+  "shape": [
+   16,
+   4,
+   3,
+   3
+  ]
+ },
+ "lora_unet_conv_in.lora_up.weight": {
+  "shape": [
+   320,
+   16,
+   1,
+   1
+  ]
+ },
+ "lora_unet_conv_out.alpha": {
+  "shape": []
+ },
+ "lora_unet_conv_out.lora_down.weight": {
+  "shape": [
+   16,
+   320,
+   3,
+   3
+  ]
+ },
+ "lora_unet_conv_out.lora_up.weight": {
+  "shape": [
+   4,
+   16,
+   1,
+   1
+  ]
+ },
+ "lora_unet_down_blocks_0_downsamplers_0_conv.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_0_downsamplers_0_conv.lora_down.weight": {
+  "shape": [
+   16,
+   320,
+   3,
+   3
+  ]
+ },
+ "lora_unet_down_blocks_0_downsamplers_0_conv.lora_up.weight": {
+  "shape": [
+   320,
+   16,
+   1,
+   1
+  ]
+ },
+ "lora_unet_down_blocks_0_resnets_0_conv1.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_0_resnets_0_conv1.lora_down.weight": {
+  "shape": [
+   16,
+   320,
+   3,
+   3
+  ]
+ },
+ "lora_unet_down_blocks_0_resnets_0_conv1.lora_up.weight": {
+  "shape": [
+   320,
+   16,
+   1,
+   1
+  ]
+ },
+ "lora_unet_down_blocks_0_resnets_0_conv2.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_0_resnets_0_conv2.lora_down.weight": {
+  "shape": [
+   16,
+   320,
+   3,
+   3
+  ]
+ },
+ "lora_unet_down_blocks_0_resnets_0_conv2.lora_up.weight": {
+  "shape": [
+   320,
+   16,
+   1,
+   1
+  ]
+ },
+ "lora_unet_down_blocks_0_resnets_0_time_emb_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_0_resnets_0_time_emb_proj.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_0_resnets_0_time_emb_proj.lora_up.weight": {
+  "shape": [
+   320,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_0_resnets_1_conv1.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_0_resnets_1_conv1.lora_down.weight": {
+  "shape": [
+   16,
+   320,
+   3,
+   3
+  ]
+ },
+ "lora_unet_down_blocks_0_resnets_1_conv1.lora_up.weight": {
+  "shape": [
+   320,
+   16,
+   1,
+   1
+  ]
+ },
+ "lora_unet_down_blocks_0_resnets_1_conv2.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_0_resnets_1_conv2.lora_down.weight": {
+  "shape": [
+   16,
+   320,
+   3,
+   3
+  ]
+ },
+ "lora_unet_down_blocks_0_resnets_1_conv2.lora_up.weight": {
+  "shape": [
+   320,
+   16,
+   1,
+   1
+  ]
+ },
+ "lora_unet_down_blocks_0_resnets_1_time_emb_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_0_resnets_1_time_emb_proj.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_0_resnets_1_time_emb_proj.lora_up.weight": {
+  "shape": [
+   320,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_proj_in.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_proj_in.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_proj_in.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_proj_out.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn1_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn1_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn1_to_k.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn1_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn1_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn1_to_out_0.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn1_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn1_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn1_to_q.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn1_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn1_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn1_to_v.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn2_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn2_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn2_to_k.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn2_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn2_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn2_to_out_0.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn2_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn2_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn2_to_q.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn2_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn2_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_attn2_to_v.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_ff_net_0_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_ff_net_0_proj.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_ff_net_0_proj.lora_up.weight": {
+  "shape": [
+   5120,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_ff_net_2.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_ff_net_2.lora_down.weight": {
+  "shape": [
+   16,
+   2560
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_0_ff_net_2.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn1_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn1_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn1_to_k.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn1_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn1_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn1_to_out_0.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn1_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn1_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn1_to_q.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn1_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn1_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn1_to_v.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn2_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn2_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn2_to_k.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn2_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn2_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn2_to_out_0.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn2_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn2_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn2_to_q.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn2_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn2_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_attn2_to_v.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_ff_net_0_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_ff_net_0_proj.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_ff_net_0_proj.lora_up.weight": {
+  "shape": [
+   5120,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_ff_net_2.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_ff_net_2.lora_down.weight": {
+  "shape": [
+   16,
+   2560
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_0_transformer_blocks_1_ff_net_2.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_proj_in.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_proj_in.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_proj_in.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_proj_out.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn1_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn1_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn1_to_k.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn1_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn1_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn1_to_out_0.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn1_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn1_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn1_to_q.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn1_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn1_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn1_to_v.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn2_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn2_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn2_to_k.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn2_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn2_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn2_to_out_0.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn2_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn2_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn2_to_q.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn2_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn2_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_attn2_to_v.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_ff_net_0_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_ff_net_0_proj.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_ff_net_0_proj.lora_up.weight": {
+  "shape": [
+   5120,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_ff_net_2.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_ff_net_2.lora_down.weight": {
+  "shape": [
+   16,
+   2560
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_0_ff_net_2.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn1_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn1_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn1_to_k.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn1_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn1_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn1_to_out_0.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn1_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn1_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn1_to_q.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn1_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn1_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn1_to_v.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn2_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn2_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn2_to_k.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn2_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn2_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn2_to_out_0.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn2_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn2_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn2_to_q.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn2_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn2_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_attn2_to_v.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_ff_net_0_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_ff_net_0_proj.lora_down.weight": {
+  "shape": [
+   16,
+   640
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_ff_net_0_proj.lora_up.weight": {
+  "shape": [
+   5120,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_ff_net_2.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_ff_net_2.lora_down.weight": {
+  "shape": [
+   16,
+   2560
+  ]
+ },
+ "lora_unet_down_blocks_1_attentions_1_transformer_blocks_1_ff_net_2.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_downsamplers_0_conv.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_downsamplers_0_conv.lora_down.weight": {
+  "shape": [
+   16,
+   640,
+   3,
+   3
+  ]
+ },
+ "lora_unet_down_blocks_1_downsamplers_0_conv.lora_up.weight": {
+  "shape": [
+   640,
+   16,
+   1,
+   1
+  ]
+ },
+ "lora_unet_down_blocks_1_resnets_0_conv1.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_resnets_0_conv1.lora_down.weight": {
+  "shape": [
+   16,
+   320,
+   3,
+   3
+  ]
+ },
+ "lora_unet_down_blocks_1_resnets_0_conv1.lora_up.weight": {
+  "shape": [
+   640,
+   16,
+   1,
+   1
+  ]
+ },
+ "lora_unet_down_blocks_1_resnets_0_conv2.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_resnets_0_conv2.lora_down.weight": {
+  "shape": [
+   16,
+   640,
+   3,
+   3
+  ]
+ },
+ "lora_unet_down_blocks_1_resnets_0_conv2.lora_up.weight": {
+  "shape": [
+   640,
+   16,
+   1,
+   1
+  ]
+ },
+ "lora_unet_down_blocks_1_resnets_0_conv_shortcut.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_resnets_0_conv_shortcut.lora_down.weight": {
+  "shape": [
+   16,
+   320,
+   1,
+   1
+  ]
+ },
+ "lora_unet_down_blocks_1_resnets_0_conv_shortcut.lora_up.weight": {
+  "shape": [
+   640,
+   16,
+   1,
+   1
+  ]
+ },
+ "lora_unet_down_blocks_1_resnets_0_time_emb_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_resnets_0_time_emb_proj.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_1_resnets_0_time_emb_proj.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_1_resnets_1_conv1.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_resnets_1_conv1.lora_down.weight": {
+  "shape": [
+   16,
+   640,
+   3,
+   3
+  ]
+ },
+ "lora_unet_down_blocks_1_resnets_1_conv1.lora_up.weight": {
+  "shape": [
+   640,
+   16,
+   1,
+   1
+  ]
+ },
+ "lora_unet_down_blocks_1_resnets_1_conv2.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_resnets_1_conv2.lora_down.weight": {
+  "shape": [
+   16,
+   640,
+   3,
+   3
+  ]
+ },
+ "lora_unet_down_blocks_1_resnets_1_conv2.lora_up.weight": {
+  "shape": [
+   640,
+   16,
+   1,
+   1
+  ]
+ },
+ "lora_unet_down_blocks_1_resnets_1_time_emb_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_1_resnets_1_time_emb_proj.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_1_resnets_1_time_emb_proj.lora_up.weight": {
+  "shape": [
+   640,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_proj_in.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_proj_in.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_proj_in.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_proj_out.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_proj_out.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_proj_out.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn1_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn1_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn1_to_k.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn1_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn1_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn1_to_out_0.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn1_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn1_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn1_to_q.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn1_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn1_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn1_to_v.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn2_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn2_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn2_to_k.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn2_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn2_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn2_to_out_0.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn2_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn2_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn2_to_q.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn2_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn2_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_attn2_to_v.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_ff_net_0_proj.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_ff_net_0_proj.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_ff_net_0_proj.lora_up.weight": {
+  "shape": [
+   10240,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_ff_net_2.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_ff_net_2.lora_down.weight": {
+  "shape": [
+   16,
+   5120
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_0_ff_net_2.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn1_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn1_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn1_to_k.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn1_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn1_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn1_to_out_0.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn1_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn1_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn1_to_q.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn1_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn1_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn1_to_v.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn2_to_k.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn2_to_k.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn2_to_k.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn2_to_out_0.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn2_to_out_0.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn2_to_out_0.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn2_to_q.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn2_to_q.lora_down.weight": {
+  "shape": [
+   16,
+   1280
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn2_to_q.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn2_to_v.alpha": {
+  "shape": []
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn2_to_v.lora_down.weight": {
+  "shape": [
+   16,
+   2048
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_attn2_to_v.lora_up.weight": {
+  "shape": [
+   1280,
+   16
+  ]
+ },
+ "lora_unet_down_blocks_2_attentions_0_transformer_blocks_1_ff_net_0_proj.alpha": {
+  "shape": []
+ }
+}

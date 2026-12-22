@@ -9,7 +9,7 @@ import tempfile
 import threading
 from typing import Callable
 
-from . import detect
+from . import detect, trash
 
 
 logger = logging.getLogger("model-filter")
@@ -131,7 +131,8 @@ class ArchCache:
 def iter_model_files(roots: list[str]) -> list[str]:
     found: list[str] = []
     for root in roots:
-        for dirpath, _, filenames in os.walk(root):
+        for dirpath, folders, filenames in os.walk(root):
+            folders[:] = [f for f in folders if not trash.is_trash(f)]
             for name in filenames:
                 if name.endswith(".safetensors"):
                     found.append(os.path.join(dirpath, name))

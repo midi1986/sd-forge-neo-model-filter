@@ -19,6 +19,9 @@ import tempfile
 import types
 from unittest import mock
 
+import fastapi
+from fastapi.testclient import TestClient
+
 repo = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, repo)
 
@@ -162,12 +165,44 @@ print("filter config:", script._filter_config()[:2], "+", type(script._filter_co
 print("current arch:", script._current_arch(), "| current path ok:", script._current_path() == checkpoint.filename)
 print("sub of title:", repr(script._sub_of_title("X/thing.safetensors")))
 
-app = types.SimpleNamespace(routes=[])
-app.get = lambda path: (lambda fn: app.routes.append(("GET", path)) or fn)
-app.post = lambda path: (lambda fn: app.routes.append(("POST", path)) or fn)
+# the endpoints follow the host's login; /login_check as Gradio has it
+app = fastapi.FastAPI()
+app.auth, app.auth_dependency = None, None
+
+
+def current_user(request: fastapi.Request):
+    return "me" if request.cookies.get("token") == "t" else None
+
+
+@app.get("/login_check")
+def login_check(user=fastapi.Depends(current_user)):
+    if app.auth is not None and user is None:
+        raise fastapi.HTTPException(401)
+
+
 with mock.patch.object(script.scan, "start_background_scan") as scan_start:
     callbacks["app_started"](None, app)
-print("routes:", app.routes)
+paths = sorted(r.path for r in app.routes if r.path.startswith("/sd-forge-model-filter/"))
+print("routes:", [p.rsplit("/", 1)[1] for p in paths])
+anyone, member = TestClient(app), TestClient(app, cookies={"token": "t"})
+
+
+def codes(client):
+    found = set()
+    for path in paths:
+        method = "GET" if path.endswith(("/state", "/info")) else "POST"
+        found.add(client.request(method, path, json={} if method == "POST" else None).status_code)
+    return found
+
+
+assert len(paths) == 8 and script._LOGIN is False
+assert codes(anyone) == {200}, "without a login nothing changes"
+app.auth = {"me": "secret"}
+assert codes(anyone) == {401} and codes(member) == {200}, (codes(anyone), codes(member))
+for kind in ("text/plain", None):
+    sent = member.post(paths[1], content=b"{}", headers={"content-type": kind} if kind else {})
+    assert sent.status_code == 415, "another web page must not be able to use the login"
+print("login check ok")
 print("scan started with on_done:", callable(scan_start.call_args.kwargs["on_done"]))
 scan_start.call_args.kwargs["on_done"]({checkpoint.filename: "flux"})
 print("scan done -> arch_for:", state.STATE.arch_for(checkpoint.filename), "| snapshot keys:", len(state.STATE.snapshot()))
@@ -194,15 +229,29 @@ print("notice:", state.STATE.notice)
 print("details for unknown file:", script._civitai_details(checkpoint.filename))
 script._save_overrides({checkpoint.filename: ("xl", "pony")})
 print("overrides saved:", os.path.exists(script.OVERRIDES_PATH))
-# deleting: off by default, never on a WebUI others can reach, never the
-# checkpoint in use, and the host's own list is refreshed
+# deleting: off by default, on a WebUI others can reach only with a login,
+# never the checkpoint in use, and the host's own list is refreshed
 assert opts.model_filter_allow_delete is False and not script._delete_allowed()
 opts.model_filter_allow_delete = True
-assert not script._delete_allowed(), "must stay off when the host does not say it is local"
-shared.cmd_opts.disable_extension_access = True
-assert not script._delete_allowed()
-shared.cmd_opts.disable_extension_access = False
 assert script._delete_allowed()
+assert "login" in script._delete_denied(), "must stay off when the host does not say it is local"
+shared.cmd_opts.disable_extension_access = True
+assert "login" in script._delete_denied() and not state.STATE.can_delete()
+shared.cmd_opts.disable_extension_access = False
+assert script._delete_denied() is None and state.STATE.can_delete()
+shared.cmd_opts.disable_extension_access = True
+with_login, no_check = fastapi.FastAPI(), fastapi.FastAPI()
+with_login.get("/login_check")(login_check)
+with_login.auth = no_check.auth = {"me": "secret"}
+script._add_routes(with_login)
+assert script._delete_denied() is None and state.STATE.can_delete()
+script._add_routes(no_check)
+assert "login" in script._delete_denied(), "a login that cannot be checked is none"
+script._add_routes(app)
+app.auth = None
+script._add_routes(app)
+assert "login" in script._delete_denied()
+shared.cmd_opts.disable_extension_access = False
 sd_models.model_data = types.SimpleNamespace(forge_loading_parameters={})
 assert "selected" in script._in_use(checkpoint.filename)
 other = os.path.join(script.model_roots()[1], "other.safetensors")

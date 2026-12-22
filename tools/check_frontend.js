@@ -684,6 +684,7 @@ async function next(newPayload) {
     check("Delete only asks, naming the files and their size",
         [deletes(), lines("model-filter-popup-fact"), popupEl().allText.indexOf("these 2 files to the Recycle Bin? (228 MB)") !== -1],
         [0, ["c_pony.safetensors", "c_pony.png"], true]);
+    check("...without a note about the Recycle Bin", popupEl().allText.indexOf("Trash folder"), -1);
     press("Move to Recycle Bin");
     check("a double click cannot confirm it", deletes(), 0);
     press("Cancel");
@@ -788,12 +789,15 @@ async function next(newPayload) {
     check("a full bin is explained and nothing can be confirmed", [bulkText().indexOf("Cannot be deleted: the bin is too full.") !== -1, pressBulk("Move")], [true, false]);
     pressBulk("OK");
 
+    // As a Linux server answers.
     bulkReplies.plan = (body) => ({ok: true, size: 5, blocked: null, skipped: [{name: "f_flux", reason: "it is loaded"}],
+        bin: "trash", folders: ["/data/.Trash-1000"],
         items: body.paths.slice(1).map((p) => ({path: p, files: [names([p])]}))});
     pressBulk("Delete all");
     await armed();
     await settle();
     check("a model that stays is named", bulkText().indexOf("Stays: f_flux (it is loaded)") !== -1, true);
+    check("...and on Linux the trash folder", ["to the trash?", "Trash folder: /data/.Trash-1000."].map((t) => bulkText().indexOf(t) !== -1), [true, true]);
     const refreshesBefore = refreshClicks.length;
     bulkReplies.many = function (body) {
         const paths = body.items.map((i) => i.path);
@@ -804,7 +808,7 @@ async function next(newPayload) {
     await settle();
     check("sent in batches, then finished once", [sentBulk("many").map((b) => b.items.length), sentBulk("finish").length], [[10, 2], 1]);
     check("the result counts what really went and names what did not",
-        ["Moved 11 LoRAs to the Recycle Bin (of 12) and removed 2 empty folders.", "Not deleted: last (in use)"].map((t) => bulkText().indexOf(t) !== -1), [true, true]);
+        ["Moved 11 LoRAs to the trash (of 12) and removed 2 empty folders.", "Not deleted: last (in use)"].map((t) => bulkText().indexOf(t) !== -1), [true, true]);
     check("the cards are gone, the hidden and the failed one stay",
         lora.children.filter((c) => c.name.indexOf("x_") === 0).map((c) => c.name), ["x_flux10", "x_flux22"]);
     check("the host's list is rebuilt once per tab, at the end", refreshClicks.length - refreshesBefore, 2);

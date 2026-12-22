@@ -10,6 +10,7 @@ import os
 import sys
 
 import gradio as gr
+from fastapi import APIRouter, Depends, HTTPException, Request
 
 from modules import script_callbacks, shared
 
@@ -178,9 +179,9 @@ def on_ui_settings():
         shared.OptionInfo(False, "Allow deleting models", section=section)
         .info("adds a Delete button to the popup that opens when you click a card's badge, and one below the LoRA list "
               "for all LoRAs shown, once you have selected a type such as 'flux' above it. Both ask first, then move "
-              "the models, their previews and their .json / .txt / .civitai.info files to the Recycle Bin and remove "
-              "folders that are empty. Windows only; "
-              "not available when the WebUI can be reached from other computers"),
+              "the models, their previews and their .json / .txt / .civitai.info files to the Recycle Bin (on Linux: the "
+              "trash) and remove folders that are empty. When other computers can reach the WebUI (--listen, --share), "
+              "this needs a login: start it with --gradio-auth name:password"),
     )
     _add_action("model_filter_action_rescan", "Rescan models", _on_rescan_click,
                 "Reads the header of every model file again. Takes well under a minute and keeps the Civitai results.",
@@ -262,9 +263,34 @@ def rescan():
     _start_scan()
 
 
+# Whether the WebUI asks for a name and password (--gradio-auth).
+_LOGIN = False
+
+
+def _json_only(request: Request):
+    """A web page open in the same browser can send requests here as well,
+    login included, but not with this content type: the browser asks the
+    server first, and the host does not allow it."""
+    if request.method == "POST" and not request.headers.get("content-type", "").startswith("application/json"):
+        raise HTTPException(415)
+
+
+def _add_routes(app):
+    """The host's login only protects Gradio's own routes. This applies
+    the same check, Gradio's /login_check, to the ones of this extension;
+    it lets everyone pass when there is no login."""
+    global _LOGIN
+    _LOGIN = False
+    check = next((r.endpoint for r in app.routes if getattr(r, "path", None) == "/login_check"), None)
+    router = APIRouter(dependencies=[Depends(_json_only)] + ([Depends(check)] if check else []))
+    state.register_routes(router)
+    app.include_router(router)
+    _LOGIN = bool(check and (getattr(app, "auth", None) or getattr(app, "auth_dependency", None)))
+
+
 def on_app_started(demo, app):
     try:
-        state.register_routes(app)
+        _add_routes(app)
     except Exception:
         logger.warning("model-filter: could not register state route", exc_info=True)
 
@@ -386,14 +412,20 @@ def _save_overrides(mapping):
 
 
 def _delete_allowed() -> bool:
-    """Read on every request. Follows the host's own rule for risky
-    features: these endpoints have no login of their own, so a WebUI that
-    other computers can reach (--listen, --share, ...) gets no delete."""
+    """Read on every request."""
     return (
         bool(getattr(shared.opts, "model_filter_allow_delete", False))
         and bool(getattr(shared.opts, "model_filter_enabled", True))
-        and not getattr(shared.cmd_opts, "disable_extension_access", True)
     )
+
+
+def _delete_denied() -> str | None:
+    """Anyone who can open the WebUI can also change its settings, so the
+    setting protects nothing once other computers can reach it (--listen,
+    --share, ...). Then there has to be a login."""
+    if _LOGIN or not getattr(shared.cmd_opts, "disable_extension_access", True):
+        return None
+    return "other computers can reach this WebUI and it has no login. Start it with --gradio-auth name:password"
 
 
 def _in_use(path) -> str | None:
@@ -786,7 +818,7 @@ state.STATE.set_details_provider(_civitai_details)
 state.STATE.set_preset_arch_provider(_preset_arch)
 state.STATE.set_override_saver(_save_overrides)
 state.STATE.set_options(_read_options, _write_option)
-state.STATE.set_deleter(trash.Deleter(_delete_allowed, model_roots, _in_use, _after_delete))
+state.STATE.set_deleter(trash.Deleter(_delete_allowed, model_roots, _in_use, _after_delete, _delete_denied))
 try:
     state.STATE.set_overrides(overrides.load(OVERRIDES_PATH))
 except Exception:

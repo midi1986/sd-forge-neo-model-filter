@@ -248,7 +248,8 @@ old preset gets back the checkpoint it had before.
 **Delete…** button to the popup that opens when you click a card's badge.
 It lists the files and asks before anything happens. Confirming moves the
 model and the files that belong to it (preview image, `.json`, `.txt`,
-`.civitai.info`) to the Recycle Bin, from where Windows can restore them.
+`.civitai.info`) to the Recycle Bin, or to the trash on Linux, from where
+they can be restored.
 
 **To delete many LoRAs at once**, select a type above the LoRA list, for
 example *flux*. **Delete all LoRAs shown…** then appears below the list. It
@@ -264,9 +265,20 @@ can stop it.
   files (switched off, too full, too large, network or removable drive),
   it says so and deletes nothing.
 - The selected and the loaded checkpoint cannot be deleted.
-- It works on Windows only, and not while other computers can reach the
-  WebUI (`--listen`, `--share` and similar).
-- After restoring a file from the Recycle Bin, press the tab's refresh
+- **When other computers can reach the WebUI** (`--listen`, `--share` and
+  similar), deleting needs a login: start the WebUI with
+  `--gradio-auth name:password`. Everyone who can log in can then delete
+  models. With a login, all other functions of this extension require it
+  too. The password is only encrypted on its way if the WebUI is reached
+  through `https`.
+- **On Linux** the files go to the standard trash (freedesktop.org), so
+  file managers show them and can restore them: `~/.local/share/Trash` for
+  the drive your home folder is on, `.Trash-<user id>` at the top of any
+  other drive. In a Docker container that is the top of the mounted
+  volume. The question before deleting names the folder. Nothing empties
+  it by itself: **the disk space is only freed once you do**.
+- macOS is not supported.
+- After restoring a file, press the tab's refresh
   button to see it again.
 
 ## Sub-families (optional, uses Civitai)

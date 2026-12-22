@@ -1,3 +1,6 @@
+import os
+import sys
+import tempfile
 import unittest
 
 from lib_model_filter import detect, state, subfamily
@@ -83,6 +86,18 @@ class TestFilterState(unittest.TestCase):
     def test_arch_for_is_path_normalised(self):
         self.state.set_archs({"/models/a.safetensors": "flux"})
         self.assertEqual(self.state.arch_for("/models/./a.safetensors"), "flux")
+
+    @unittest.skipUnless(sys.platform == "linux", "file names that differ only in case")
+    def test_models_that_differ_only_in_case_are_not_mixed_up(self):
+        with tempfile.TemporaryDirectory() as folder:
+            upper, lower = os.path.join(folder, "Foo.safetensors"), os.path.join(folder, "foo.safetensors")
+            open(upper, "w").close()
+            self.state.set_archs({upper: "xl", lower: "flux"})
+            # Only one exists: the other is an old entry.
+            self.assertEqual(self.state.find_path(lower), upper)
+            open(lower, "w").close()
+            self.assertIsNone(self.state.find_path(lower))
+            self.assertEqual(self.state.find_paths([upper, lower]), {})
 
     def test_switches_are_read_checked_and_written(self):
         self.assertIsNone(self.state.snapshot()["options"])

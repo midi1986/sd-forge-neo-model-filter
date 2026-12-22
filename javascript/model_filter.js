@@ -597,21 +597,33 @@
         return (mb >= 10 ? Math.round(mb) : mb.toFixed(1)) + " MB";
     }
 
+    // Where the files go, as the server names it: the Recycle Bin, or the
+    // trash. Only the latter is a folder to look into, and to empty.
+    function binName(plan) {
+        return plan.bin || "Recycle Bin";
+    }
+
+    function binNote(plan) {
+        return plan.folders && plan.folders.length
+            ? "Trash folder: " + plan.folders.join(", ") + ". The space is only freed when you empty it." : "";
+    }
+
     function confirmDelete(card, area, plan) {
         emptyElement(area);
         line(area, "model-filter-popup-row model-filter-popup-note",
             "Move " + (plan.files.length === 1 ? "this file" : "these " + plan.files.length + " files")
-            + " to the Recycle Bin? (" + sizeText(plan.size) + ")");
+            + " to the " + binName(plan) + "? (" + sizeText(plan.size) + ")");
         plan.files.forEach(function (name) {
             line(area, "model-filter-popup-row model-filter-popup-fact", name);
         });
+        if (binNote(plan)) line(area, "model-filter-popup-row model-filter-popup-fact", binNote(plan));
         const choices = document.createElement("div");
         choices.className = "model-filter-popup-choices";
         area.appendChild(choices);
         button(choices, "Cancel", function () {
             offerDelete(card, area, plan);
         });
-        const confirm = button(choices, "Move to Recycle Bin", function () {
+        const confirm = button(choices, "Move to " + binName(plan), function () {
             if (confirm.disabled) return;
             confirm.disabled = true;
             confirm.textContent = "Moving…";
@@ -790,7 +802,8 @@
         }, 0);
         emptyElement(el);
         line(el, "model-filter-popup-note", "Move " + countText(plan.items.length, "LoRA") + " (" + countText(files, "file")
-            + ", " + sizeText(plan.size) + ") to the Recycle Bin? Empty folders are removed as well.");
+            + ", " + sizeText(plan.size) + ") to the " + binName(plan) + "? Empty folders are removed as well.");
+        if (binNote(plan)) line(el, "", binNote(plan));
         line(el, "", Object.keys(groups).sort().map(function (group) {
             return groups[group] + " \u00d7 " + group;
         }).join(" · "));
@@ -805,10 +818,10 @@
         button(choices, "Cancel", function () {
             offerBulk(bulk, id);
         });
-        const confirm = button(choices, "Move " + countText(plan.items.length, "LoRA") + " to Recycle Bin", function () {
+        const confirm = button(choices, "Move " + countText(plan.items.length, "LoRA") + " to " + binName(plan), function () {
             if (confirm.disabled) return;
             confirm.disabled = true;
-            runBulk(bulk, id, plan.items);
+            runBulk(bulk, id, plan);
         });
         confirm.className = "model-filter-popup-delete";
         confirm.disabled = true;
@@ -817,7 +830,8 @@
         }, CONFIRM_DELAY_MS);
     }
 
-    function runBulk(bulk, id, items) {
+    function runBulk(bulk, id, plan) {
+        const items = plan.items;
         let moved = 0;
         let stopped = false;
         const problems = [];
@@ -830,7 +844,7 @@
         });
 
         function next(at) {
-            progress.textContent = "Moving to the Recycle Bin: " + moved + " of " + items.length + "…";
+            progress.textContent = "Moving to the " + binName(plan) + ": " + moved + " of " + items.length + "…";
             if (stopped || at >= items.length) {
                 finish();
                 return;
@@ -858,7 +872,7 @@
             postJson(DELETE_FINISH_ENDPOINT, {}).then(function (result) {
                 const folders = result && result.ok ? result.folders : 0;
                 bulkMessage(bulk, id, [
-                    "Moved " + countText(moved, "LoRA") + " to the Recycle Bin"
+                    "Moved " + countText(moved, "LoRA") + " to the " + binName(plan)
                     + (moved < items.length ? " (of " + items.length + ")" : "")
                     + (folders ? " and removed " + countText(folders, "empty folder") : "") + ".",
                 ].concat(problems), "done");

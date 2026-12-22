@@ -228,7 +228,7 @@ class FilterState:
         key = os.path.abspath(path)
         left = self._deleter.delete(key, confirmed).left
         self._forget({key})
-        text = f"Moved to the Recycle Bin: {os.path.basename(key)}"
+        text = f"Moved to the {trash.BIN_NAME}: {os.path.basename(key)}"
         if left:
             text += f" (could not be moved: {', '.join(left)})"
         self.set_notice(text, refresh_cards=False)
@@ -242,7 +242,7 @@ class FilterState:
 
     def can_delete(self) -> bool:
         try:
-            return self._deleter is not None and bool(self._deleter._allowed())
+            return self._deleter is not None and self._deleter.refusal() is None
         except Exception:
             return False
 
@@ -252,13 +252,16 @@ class FilterState:
         known = self.find_paths(texts)
         plan = self._deleter.plan_many(list(dict.fromkeys(known.values()))) if self._deleter is not None else None
         if plan is None:
-            raise trash.Refused("deleting is switched off in the settings")
+            raise trash.Refused(self._refusal())
         return plan
+
+    def _refusal(self) -> str:
+        return self._deleter.refusal() if self._deleter is not None else "deleting is not available"
 
     def delete_many(self, items) -> dict:
         """One batch of a longer run; finish_deleting() ends the run."""
         if not self.can_delete():
-            raise trash.Refused("deleting is switched off in the settings")
+            raise trash.Refused(self._refusal())
         items = [i for i in items if isinstance(i, dict)] if isinstance(items, list) else []
         known = self.find_paths([i.get("path") for i in items])
         deleted, failed, left = [], [], []
@@ -324,14 +327,12 @@ class FilterState:
         to case or separator style. This is how a card names its model:
         the host puts the full path, lower-cased, on each card
         (``data-sort-path``). Only paths this extension has seen are ever
-        returned, so the endpoints cannot be pointed at arbitrary files."""
-        if not isinstance(text, str) or not text.strip():
-            return None
-        wanted = os.path.normcase(os.path.abspath(text)).lower()
-        for known in list(self.archs) + list(self.base_models) + list(self.overrides):
-            if os.path.normcase(known).lower() == wanted:
-                return known
-        return None
+        returned, so the endpoints cannot be pointed at arbitrary files.
+
+        On Linux two models can differ in nothing but case. The card does
+        not say which one it is then, and a wrong guess could delete the
+        other one, so neither is found."""
+        return self.find_paths([text]).get(text) if isinstance(text, str) else None
 
     def find_paths(self, texts: list) -> dict:
         """find_path for many at once: ``{text: known path}``, without the
@@ -339,7 +340,12 @@ class FilterState:
         def norm(path):
             return os.path.normcase(os.path.abspath(path)).lower()
 
-        known = {norm(p): p for p in [*self.overrides, *self.base_models, *self.archs]}
+        known: dict[str, str | None] = {}
+        for path in dict.fromkeys([*self.archs, *self.base_models, *self.overrides]):
+            other = known.setdefault(norm(path), path)
+            if other is None or os.path.normcase(other) == os.path.normcase(path) or not os.path.exists(path):
+                continue  # not a second model, or one that is gone
+            known[norm(path)] = None if os.path.exists(other) else path
         wanted = {t: known.get(norm(t)) for t in texts if isinstance(t, str) and t.strip()}
         return {t: p for t, p in wanted.items() if p is not None}
 
@@ -523,7 +529,7 @@ def register_routes(app, target: "FilterState | None" = None) -> None:
 
     @app.post("/sd-forge-model-filter/delete")
     def _model_filter_delete(payload: dict):
-        """Move one model and its side files to the Recycle Bin. ``files``
+        """Move one model and its side files to the bin. ``files``
         must be the list the user was shown and confirmed."""
         if not isinstance(payload, dict):
             return {"ok": False, "error": "bad request"}

@@ -3,7 +3,8 @@
 
     // Dims and sorts LoRA cards whose `data-sort-arch` does not
     // match the architecture of the currently selected checkpoint
-    // (GET /sd-forge-model-filter/state). Never hides anything.
+    // (GET /sd-forge-model-filter/state). Hides nothing unless
+    // the user asks for it, with a chip or the Hide switch.
     //
     // Everything in here is best-effort: if the endpoint is missing, the
     // attribute is absent, or any option is undefined, this must render
@@ -20,6 +21,7 @@
     const ENDPOINT = "./sd-forge-model-filter/state";
     const INFO_ENDPOINT = "./sd-forge-model-filter/info";
     const OVERRIDE_ENDPOINT = "./sd-forge-model-filter/override";
+    const OPTIONS_ENDPOINT = "./sd-forge-model-filter/options";
     const DELETE_ENDPOINT = "./sd-forge-model-filter/delete";
     const DELETE_PLAN_ENDPOINT = "./sd-forge-model-filter/delete-plan";
     const DELETE_MANY_ENDPOINT = "./sd-forge-model-filter/delete-many";
@@ -68,7 +70,20 @@
         metadata: "guessed from the checkpoint it was trained on",
         filename: "guessed from the file name",
     };
-    const CHIP_MATCHING = "__matching__";
+    const OPTIONS_CLASS = "model-filter-options";
+    // The switches below the chips: what to do with LoRAs that do not fit
+    // the selected checkpoint. Stored by the server with its settings.
+    const UNFIT_SWITCHES = [
+        ["dim", "Dim", "Show LoRAs that do not fit the selected checkpoint faded"],
+        ["last", "Move down", "List LoRAs that do not fit the selected checkpoint after the others"],
+        ["hide", "Hide", "Do not show LoRAs that do not fit the selected checkpoint. "
+            + "Types you select above are always shown"],
+    ];
+    const MODES = [
+        ["Strict", "Only LoRAs of the checkpoint's own sub-family fit"],
+        ["Mixed", "Sub-families listed in the compatibility table fit as well (Settings \u2192 Model Filter)"],
+        ["Family", "Ignore sub-families: every LoRA of the same architecture fits"],
+    ];
     const STORAGE_KEY = "model-filter-selection";
     // Panes that hold models. Only these get a bar; only LoRA panes are
     // dimmed and reordered, because "compatible with the selected
@@ -98,8 +113,18 @@
     // The last state payload, for the progress line.
     let lastPayload = null;
     // Chip selection per kind of pane ("lora_cards", "checkpoints_cards"),
-    // shared between txt2img and img2img: {groups: {name: true}, matching}.
+    // shared between txt2img and img2img: {groups: {name: true}}.
     let selections = {};
+    // {dim, last, hide, mode} as the server reports them. A server without
+    // them behaves as it always did: dimmed and sorted, nothing hidden.
+    const DEFAULT_OPTIONS = {dim: true, last: true, hide: false};
+    let options = DEFAULT_OPTIONS;
+    // Counts the user's changes, so that a poll sent before a change
+    // cannot undo it on the page when its answer arrives after it.
+    let optionsVersion = 0;
+    let optionsPending = 0;
+    // Until December 2026 "hide" was a chip kept in this browser.
+    let legacyHide = false;
     let observer = null;
     const observedContainers = new WeakSet();
     // Containers whose card order was last written by the host (its sort,
@@ -186,8 +211,8 @@
             // Clamped to the same [0.1, 1] range the settings' own sliders
             // enforce in the UI (scripts/model_filter.py), so a value set
             // through the API or edited directly into config.json can never
-            // make a dimmed card fully invisible (opacity 0) -- breaking the
-            // never-hidden guarantee -- until the user happens to hover it.
+            // make a dimmed card fully invisible (opacity 0) until the user
+            // happens to hover it.
             const clamped = Math.min(1, Math.max(0.1, opacity));
             document.documentElement.style.setProperty(name, String(clamped));
         }
@@ -937,7 +962,7 @@
 
     function selectionFor(container) {
         const key = selectionKey(container);
-        if (!selections[key]) selections[key] = {groups: {}, matching: false};
+        if (!selections[key]) selections[key] = {groups: {}};
         return selections[key];
     }
 
@@ -949,8 +974,8 @@
                     const entry = stored[key] || {};
                     selections[key] = {
                         groups: entry.groups && typeof entry.groups === "object" ? entry.groups : {},
-                        matching: entry.matching === true,
                     };
+                    if (entry.matching === true) legacyHide = true;
                 });
             }
         } catch (err) {
@@ -971,9 +996,6 @@
         const selection = selectionFor(container);
         if (group === CHIP_ALL) {
             selection.groups = {};
-            selection.matching = false;
-        } else if (group === CHIP_MATCHING) {
-            selection.matching = !selection.matching;
         } else if (group.indexOf(CHIP_ARCH) === 0) {
             // Whole architecture: select every one of its groups, or, if
             // they all already are, take them out again.
@@ -994,6 +1016,69 @@
         }
         saveSelections();
         safeApply();
+    }
+
+    function readOptions(payload) {
+        const sent = payload ? payload.options : null;
+        options = sent && typeof sent === "object" ? sent : DEFAULT_OPTIONS;
+        if (legacyHide && sent) {
+            legacyHide = false;
+            saveSelections();
+            if (!options.hide) setOption("hide", true);
+        }
+    }
+
+    // Shown at once; the server's answer (which, for the mode, brings the
+    // new list of matching sub-families) follows.
+    function setOption(name, value) {
+        optionsVersion++;
+        options = Object.assign({}, options);
+        options[name] = value;
+        safeApply();
+        optionsPending++;
+        postJson(OPTIONS_ENDPOINT, {name: name, value: value}).then(function () {
+            optionsPending--;
+            refresh();
+        });
+    }
+
+    // The row of switches, below the chips. Only where cards are compared
+    // with a checkpoint, and only if the server can store them.
+    function updateOptionsRow(bar, dimming, unfit) {
+        const wanted = dimming && Boolean(lastPayload && lastPayload.options);
+        const signature = wanted ? JSON.stringify([options, unfit]) : "";
+        if (bar.modelFilterOptionsSignature === signature) return;
+        bar.modelFilterOptionsSignature = signature;
+        bar.querySelectorAll("." + OPTIONS_CLASS).forEach(function (el) {
+            el.remove();
+        });
+        if (!wanted) return;
+
+        const row = document.createElement("div");
+        row.className = OPTIONS_CLASS;
+        function label(text) {
+            const el = document.createElement("span");
+            el.textContent = text;
+            row.appendChild(el);
+        }
+        function option(text, title, active, onClick) {
+            const el = button(row, text, onClick);
+            el.className = CHIP_CLASS + (active ? " " + CHIP_ACTIVE_CLASS : "");
+            el.title = title;
+        }
+        label("LoRAs that don't fit (" + unfit + "):");
+        UNFIT_SWITCHES.forEach(function (entry) {
+            option(entry[1], entry[2], options[entry[0]] === true, function () {
+                setOption(entry[0], options[entry[0]] !== true);
+            });
+        });
+        label("Sub-families:");
+        MODES.forEach(function (entry) {
+            option(entry[0], entry[1], options.mode === entry[0], function () {
+                if (options.mode !== entry[0]) setOption("mode", entry[0]);
+            });
+        });
+        bar.appendChild(row);
     }
 
     // What is happening in the background, in words, or "" when nothing is.
@@ -1129,12 +1214,14 @@
             return members[arch].length > 1;
         }).sort();
 
-        const signature = JSON.stringify([groups, counts, matchingCount, total, dimming, selection, status, families]);
+        updateOptionsRow(bar, dimming, total - matchingCount);
+        const signature = JSON.stringify([groups, counts, total, dimming, selection, status, families]);
         if (bar.modelFilterSignature === signature) return;
         bar.modelFilterSignature = signature;
 
-        bar.querySelectorAll("." + CHIP_CLASS + ", ." + STATUS_CLASS).forEach(function (el) {
-            el.remove();
+        const row = bar.querySelector("." + OPTIONS_CLASS);
+        Array.from(bar.children).forEach(function (el) {
+            if (el !== row) el.remove();
         });
 
         function addChip(group, text, count, active, title) {
@@ -1149,15 +1236,11 @@
                 event.stopPropagation();
                 onChipClick(container, group);
             });
-            bar.appendChild(chip);
+            bar.insertBefore(chip, row);
         }
 
         if (groups.length) {
-            addChip(CHIP_ALL, "All", total, !anyGroup && !selection.matching, "Show every model");
-            if (dimming) {
-                addChip(CHIP_MATCHING, "Matching", matchingCount, selection.matching,
-                    "Show only models that fully match the selected checkpoint");
-            }
+            addChip(CHIP_ALL, "All", total, !anyGroup, "Clear the selection");
             families.forEach(function (arch) {
                 const sum = members[arch].reduce(function (n, group) {
                     return n + counts[group];
@@ -1180,7 +1263,7 @@
         const statusEl = document.createElement("span");
         statusEl.className = STATUS_CLASS;
         statusEl.textContent = status;
-        bar.appendChild(statusEl);
+        bar.insertBefore(statusEl, row);
     }
 
     // Per card container: tag every card with a badge, apply the chip
@@ -1203,7 +1286,7 @@
     // outside the observed nodes (inside a card, and on the pane), and
     // only when their content changes.
     function passKey(selection) {
-        return JSON.stringify([currentArch, currentMatches, selection]);
+        return JSON.stringify([currentArch, currentMatches, selection, options]);
     }
 
     function apply() {
@@ -1264,13 +1347,15 @@
             hostOrdered(container, cards).forEach(function (card) {
                 const group = cardGroup(card);
                 const level = dimming ? cardLevel(card) : 0;
-                card.classList.toggle(DIM_CLASS, level === 2);
-                card.classList.toggle(RELATED_CLASS, level === 1);
+                card.classList.toggle(DIM_CLASS, options.dim === true && level === 2);
+                card.classList.toggle(RELATED_CLASS, options.dim === true && level === 1);
                 ensureBadge(card, group);
                 if (level === 0) matchingCount++;
-                const hide = (anyGroup && !selection.groups[group]) || (selection.matching && dimming && level !== 0);
+                // A type the user selected is shown even if it does not fit:
+                // hiding it as well would leave an empty list.
+                const hide = anyGroup ? !selection.groups[group] : options.hide === true && level !== 0;
                 card.classList.toggle(HIDDEN_CLASS, hide);
-                levels[level].push(card);
+                levels[options.last === true ? level : 0].push(card);
             });
 
             container.modelFilterBarArgs = [counts, matchingCount, cards.length, dimming, groupArch];
@@ -1402,6 +1487,7 @@
     }
 
     function refresh() {
+        const asked = optionsVersion;
         fetch(ENDPOINT)
             .then(function (r) {
                 // A non-ok response (404 when the route was never
@@ -1417,7 +1503,11 @@
                 return r.json();
             })
             .then(function (payload) {
+                // Changed since this was asked, or still being changed: the
+                // last change asks again when it is stored.
+                if (asked !== optionsVersion || optionsPending) return;
                 lastPayload = payload;
+                readOptions(payload);
                 currentArch = resolveArch(payload);
                 currentMatches = payload && Array.isArray(payload.matches) ? payload.matches : null;
                 applyOpacity();

@@ -230,6 +230,11 @@ const report = function (element, isIntersecting) {
 let infoReply = null;
 let overrideReply = null;
 let deleteReply = null;
+let optionsReply = null;
+// Set to hold answers back: a list collects functions that deliver a state
+// answer as it was when asked; a promise delays storing a switch.
+let lateState = null;
+let optionsGate = null;
 const bulkReplies = {};
 const cssVars = {};
 const store = {};
@@ -276,11 +281,24 @@ const sandbox = {
     setTimeout, clearTimeout,
     fetch(url, options) {
         requests.push({url: String(url), options: options || null});
+        if (lateState && /\/state$/.test(String(url))) {
+            const old = JSON.parse(JSON.stringify(payload));
+            return new Promise(function (resolve) {
+                lateState.push(function () { resolve({ok: true, json() { return Promise.resolve(old); }}); });
+            });
+        }
+        if (optionsGate && /\/options$/.test(String(url))) {
+            return optionsGate.then(function () {
+                const reply = optionsReply(JSON.parse(options.body));
+                return {ok: true, json() { return Promise.resolve(reply); }};
+            });
+        }
         // Read lazily, as a real response body would be: the first poll
         // is made while this script is still setting up.
         const body = function () {
             if (String(url).indexOf("/info") !== -1) return infoReply;
             if (String(url).indexOf("/override") !== -1) return overrideReply;
+            if (String(url).indexOf("/options") !== -1) return optionsReply(JSON.parse(options.body));
             const bulk = /\/delete-(\w+)$/.exec(String(url));
             if (bulk) return bulkReplies[bulk[1]](JSON.parse(options.body));
             if (String(url).indexOf("/delete") !== -1) return deleteReply;
@@ -376,9 +394,9 @@ async function next(newPayload) {
     check("checkpoint cards keep host order", order(checkpoints), "ck_pony ck_flux ck_illu");
 
     // Filter chips.
-    check("lora chips: all, matching, then groups by count",
-        chips(lora), "*All 8 | Matching 5 | all xl 6 | illustrious 2 | pony 2 | flux ? 1 | sdxl 1 | xl ? 1 | ? 1");
-    check("checkpoint chips have no Matching chip",
+    check("lora chips: all, then groups by count",
+        chips(lora), "*All 8 | all xl 6 | illustrious 2 | pony 2 | flux ? 1 | sdxl 1 | xl ? 1 | ? 1");
+    check("checkpoint chips",
         chips(checkpoints), "*All 3 | all xl 2 | flux1 1 | illustrious 1 | pony 1");
 
     const writesBefore = pendingRecords.length;
@@ -400,7 +418,7 @@ async function next(newPayload) {
     chip(lora, "pony").click();
     await settle();
     check("selecting a group hides the others", visible(lora), "a_pony c_pony");
-    check("...and marks its chip", chips(lora), "All 8 | Matching 5 | all xl 6 | illustrious 2 | *pony 2 | flux ? 1 | sdxl 1 | xl ? 1 | ? 1");
+    check("...and marks its chip", chips(lora), "All 8 | all xl 6 | illustrious 2 | *pony 2 | flux ? 1 | sdxl 1 | xl ? 1 | ? 1");
     check("...in that pane only", visible(checkpoints), "ck_pony ck_flux ck_illu");
 
     chip(lora, "illustrious").click();
@@ -415,12 +433,86 @@ async function next(newPayload) {
     await settle();
     check("All clears the selection", visible(lora), order(lora));
 
-    chip(lora, "__matching__").click();
+    // The switches below the chips.
+    const row = function (container) { return bar(container).querySelector(".model-filter-options"); };
+    const switches = function () {
+        return row(lora).querySelectorAll("button").filter((b) => b.classes.has("model-filter-chip-active")).map((b) => b.textContent).join(" ");
+    };
+    const flip = async function (label) {
+        row(lora).querySelectorAll("button").find((b) => b.textContent === label).click();
+        await settle();
+    };
+    const posted = function () { return requests.filter((r) => r.url.indexOf("/options") !== -1).map((r) => JSON.parse(r.options.body)); };
+    check("no switches on a server that cannot store them", row(lora), null);
+    const served = Object.assign({}, pony, {options: {dim: true, last: true, hide: false, mode: "Mixed"}});
+    optionsReply = function (change) { served.options = Object.assign({}, served.options, {[change.name]: change.value}); return {ok: true}; };
+    await next(served);
+    check("switches show the stored values and how many LoRAs do not fit",
+        [switches(), row(lora).children[0].textContent], ["Dim Move down Mixed", "LoRAs that don't fit (3):"]);
+    check("...below the chips, and only for LoRAs", [bar(lora).children.slice(-1)[0] === row(lora), row(checkpoints)], [true, null]);
+    const grouped = order(lora);
+    await flip("Move down");
+    check("Move down off: the host's own order, still dimmed",
+        [order(lora), look("f_flux"), look("b_illu"), switches()], ["a_pony b_illu c_pony d_illu e_sdxl f_flux g_plain h_unknown", "dim", "related", "Dim Mixed"]);
+    await flip("Dim");
+    check("Dim off: nothing is faded", [look("f_flux"), look("b_illu")], ["", ""]);
+    await flip("Move down");
+    check("Move down on again, without Dim", [order(lora), look("f_flux")], [grouped, ""]);
+    await flip("Dim");
+    await flip("Hide");
+    check("Hide leaves only what fits", [visible(lora), visible(checkpoints)], ["a_pony c_pony e_sdxl g_plain h_unknown", "ck_pony ck_flux ck_illu"]);
+    chip(lora, "flux").click();
     await settle();
-    check("Matching hides dimmed and related cards", visible(lora), "a_pony c_pony e_sdxl g_plain h_unknown");
+    check("...but a type selected by hand is shown", visible(lora), "f_flux");
+    chip(lora, "__all__").click();
+    await settle();
+    check("All goes back to what fits", visible(lora), "a_pony c_pony e_sdxl g_plain h_unknown");
+    await flip("Hide");
+    await flip("Family");
+    await flip("Family");
+    check("each change is stored once", posted().map((c) => c.name + "=" + c.value).join(" "),
+        "last=false dim=false last=true dim=true hide=true hide=false mode=Family");
+    await flip("Mixed");
 
-    chip(lora, "__matching__").click();
+    // A poll answered with the old values, arriving late: once while the
+    // change is still on its way, and once after it is stored.
+    const realReply = optionsReply;
+    const fits = "a_pony c_pony e_sdxl g_plain h_unknown";
+    const hideButton = function () { return row(lora).querySelectorAll("button").find((b) => b.textContent === "Hide"); };
+    lateState = [];
+    poll();
+    poll();
+    const late = lateState;
+    lateState = null;
+    let store_ = null;
+    optionsGate = new Promise(function (resolve) { store_ = resolve; });
+    hideButton().click();
+    check("a change shows at once", visible(lora), fits);
+    late[0]();
     await settle();
+    check("...an old answer does not undo it while it is being stored", visible(lora), fits);
+    lateState = [];
+    poll();
+    const during = lateState;
+    lateState = null;
+    during[0]();
+    await settle();
+    check("...nor does one asked for after the click", visible(lora), fits);
+    store_();
+    optionsGate = null;
+    await settle();
+    late[1]();
+    await settle();
+    check("...nor one that arrives afterwards", [visible(lora), switches()], [fits, "Dim Move down Hide Mixed"]);
+    optionsReply = function () { return {ok: false}; };
+    await flip("Hide");
+    check("a change the server refuses is taken back", switches(), "Dim Move down Hide Mixed");
+    optionsReply = realReply;
+    await flip("Hide");
+    await next(Object.assign({}, served, {arch: null, preset_arch: null}));
+    check("no switches without a checkpoint to compare with", row(lora), null);
+    await next(pony);
+
     chip(checkpoints, "pony").click();
     await settle();
     check("checkpoint pane filters independently", [visible(checkpoints), visible(lora)], ["ck_pony", order(lora)]);
@@ -781,11 +873,11 @@ async function next(newPayload) {
     check("host re-sort is adopted as the new order inside each group",
         order(lora), "h_unknown g_plain e_sdxl c_pony a_pony d_illu b_illu f_flux");
 
-    // No selected architecture: no dimming, no Matching chip, host order.
+    // No selected architecture: no dimming, no switches, host order.
     await next(Object.assign({}, base, {arch: null, matches: null, civitai_revision: 0}));
     check("no current architecture: nothing dimmed, host order restored",
         [look("f_flux"), look("b_illu"), order(lora)], ["", "", "h_unknown g_plain f_flux e_sdxl d_illu c_pony b_illu a_pony"]);
-    check("no current architecture: no Matching chip", chips(lora).indexOf("Matching"), -1);
+    check("no current architecture: chips only", chips(lora).indexOf("Hide"), -1);
     // The preset dropdown shows a preset's name. Comparing cards with that
     // text would dim every one of them.
     const presetName = new FakeElement("div");

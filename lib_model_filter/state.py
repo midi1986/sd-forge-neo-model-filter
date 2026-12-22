@@ -29,6 +29,8 @@ class FilterState:
         # cached card list, so the frontend has to keep them out of it.
         self._deleted: frozenset[str] = frozenset()
         self._last_deleted: str | None = None
+        self._read_options: Callable[[], dict] | None = None
+        self._write_options: Callable[[str, object], bool] | None = None
         self._override_saver: Callable[[dict], None] | None = None
         self._filter_config_provider: Callable[[], tuple] | None = None
         self._current_path_provider: Callable[[], str | None] | None = None
@@ -280,6 +282,33 @@ class FilterState:
         path, self._last_deleted = self._last_deleted, None
         return self._deleter.finish(path) if path and self._deleter is not None else 0
 
+    def set_options(self, read: Callable[[], dict] | None, write: Callable[[str, object], bool] | None) -> None:
+        """Where the switches above the LoRA list are kept."""
+        self._read_options, self._write_options = read, write
+
+    def options(self) -> dict | None:
+        """The switches' values, or None when they cannot be read."""
+        try:
+            values = self._read_options() if self._read_options is not None else None
+            return {
+                "dim": bool(values["dim"]), "last": bool(values["last"]), "hide": bool(values["hide"]),
+                "mode": values["mode"] if values["mode"] in subfamily.MODES else subfamily.DEFAULT_MODE,
+            } if values is not None else None
+        except Exception:
+            return None
+
+    def set_option(self, name, value) -> bool:
+        """Store one switch. Only the four known ones, only valid values."""
+        valid = value in subfamily.MODES if name == "mode" and isinstance(value, str) else (
+            name in ("dim", "last", "hide") and isinstance(value, bool)
+        )
+        if not valid or self._write_options is None:
+            return False
+        try:
+            return bool(self._write_options(name, value))
+        except Exception:
+            return False
+
     def set_details_provider(self, provider: Callable[[str], dict | None] | None) -> None:
         """``provider(path)`` returns the Civitai details kept for a model
         (name, trigger words, ...) or None. Injected: they live in the
@@ -442,6 +471,7 @@ class FilterState:
             "civitai_total": self.civitai_total,
             "notice": self.notice,
             "can_delete": self.can_delete(),
+            "options": self.options(),
             "deleted": sorted(p for p in self._deleted if not os.path.exists(p)),
             "preset_arch": self._preset_arch(),
         }
@@ -483,6 +513,13 @@ def register_routes(app, target: "FilterState | None" = None) -> None:
             result["delete"] = None
         result["choices"] = [list(choice) for choice in subfamily.choices()]
         return result
+
+    @app.post("/sd-forge-model-filter/options")
+    def _model_filter_options(payload: dict):
+        """Change one of the switches above the LoRA list."""
+        if not isinstance(payload, dict):
+            return {"ok": False}
+        return {"ok": current.set_option(payload.get("name"), payload.get("value"))}
 
     @app.post("/sd-forge-model-filter/delete")
     def _model_filter_delete(payload: dict):

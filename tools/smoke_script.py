@@ -46,6 +46,9 @@ class Opts(types.SimpleNamespace):
         setattr(self, key, value)
         return True
 
+    def save(self, filename):
+        self.saved = getattr(self, "saved", []) + [filename]
+
 
 class OptionInfo:
     def __init__(self, default=None, label="", component=None, component_args=None, refresh=None, section=None, **kw):
@@ -113,7 +116,16 @@ from lib_model_filter import state  # noqa: E402
 print("callbacks registered:", sorted(callbacks))
 callbacks["ui_settings"]()
 print("settings:", len(opts.labels), "entries; html blocks:", sum(1 for v in opts.labels.values() if v.do_not_save))
-print("every real setting has help:", all(v.comment_after for v in opts.labels.values() if not v.do_not_save))
+print("every real setting has help:", all(v.comment_after for v in opts.labels.values() if not v.do_not_save and v.section[0]))
+# the switches above the LoRA list: settings of their own, not on the page
+switches = {k for k, v in opts.labels.items() if v.section[0] is None}
+assert switches == set(script._OPTIONS.values()), switches
+shared.config_filename = "config.json"
+assert state.STATE.options() == {"dim": True, "last": True, "hide": False, "mode": "Mixed"}, state.STATE.options()
+assert state.STATE.set_option("hide", True) and opts.model_filter_unfit_hide is True and opts.saved == ["config.json"]
+assert state.STATE.set_option("hide", True) and opts.saved == ["config.json"], "saves only real changes"
+assert state.STATE.set_option("mode", "Family") and script._filter_config()[1] == "Family"
+assert not state.STATE.set_option("mode", "x") and state.STATE.set_option("hide", False) and state.STATE.set_option("mode", "Mixed")
 assert not any(v.refresh for v in opts.labels.values()), "no setting hides its action behind a refresh icon"
 actions = {k: v for k, v in opts.labels.items() if k.startswith("model_filter_action_")}
 assert all(v.do_not_save for v in actions.values()) and len(actions) == 3

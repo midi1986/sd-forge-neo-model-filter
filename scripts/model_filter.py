@@ -42,10 +42,11 @@ def model_roots() -> list[str]:
 
 _HELP_GENERAL = """
 <p><b>Model Filter</b> detects what every checkpoint and LoRA was built for and
-uses it in the pickers. Nothing is ever removed from a list on its own.</p>
+uses it in the pickers.</p>
 <ul>
-<li><b>LoRA tab:</b> models that do not fit the selected checkpoint are dimmed
-and sorted to the end.</li>
+<li><b>LoRA tab:</b> LoRAs that do not fit the selected checkpoint are dimmed
+and moved to the end. The switches for that, and for hiding them, are above
+the LoRA list, as is how strictly sub-families must match.</li>
 <li><b>Checkpoint dropdown:</b> checkpoints of another architecture are listed
 last, with a label such as <code>[flux]</code>.</li>
 <li><b>LoRA and Checkpoints tabs:</b> each card has a badge with the result,
@@ -155,14 +156,14 @@ def on_ui_settings():
     _add_help("model_filter_help_general", _HELP_GENERAL, section)
     shared.opts.add_option(
         "model_filter_enabled",
-        shared.OptionInfo(True, "Dim and sort incompatible models last", section=section)
-        .info("master switch; off restores the stock pickers, including badges and filter chips"),
+        shared.OptionInfo(True, "Enable the model filter", section=section)
+        .info("off restores the stock pickers, including badges and filter chips"),
     )
     shared.opts.add_option(
         "model_filter_dim_opacity",
-        shared.OptionInfo(0.35, "Opacity of incompatible models", gr.Slider,
+        shared.OptionInfo(0.35, "Opacity of LoRAs that do not fit", gr.Slider,
                           {"minimum": 0.1, "maximum": 1.0, "step": 0.05}, section=section)
-        .info("LoRA cards of a different architecture; 1 = sort last without dimming"),
+        .info("a different architecture than the checkpoint, while Dim is on above the LoRA list"),
     )
 
     shared.opts.add_option(
@@ -215,26 +216,24 @@ def on_ui_settings():
                 "Looks up every model again without hashing the files again. Useful when a model has since been "
                 "published or re-categorised there. Needs the lookup above to be on.",
                 section)
-    shared.opts.add_option(
-        "model_filter_mode",
-        shared.OptionInfo(subfamily.DEFAULT_MODE, "Sub-family matching", gr.Radio,
-                          {"choices": subfamily.MODES}, section=section)
-        .info("Strict: only the checkpoint's own sub-family is a full match. "
-              "Mixed: also the ones listed in the table below. "
-              "Family: ignore sub-families, compare architecture only"),
-    )
+    # Set by the switches above the LoRA list (_OPTIONS). Saved like any
+    # setting; without a section the host does not show them on this page.
+    hidden = (None, "Model Filter")
+    for key, default in (("model_filter_mode", subfamily.DEFAULT_MODE), ("model_filter_unfit_dim", True),
+                         ("model_filter_unfit_last", True), ("model_filter_unfit_hide", False)):
+        shared.opts.add_option(key, shared.OptionInfo(default, key, section=hidden))
     shared.opts.add_option(
         "model_filter_compat",
         shared.OptionInfo(subfamily.DEFAULT_COMPAT_TEXT,
                           "Compatibility table (checkpoint: LoRA sub-families that fully match)",
                           gr.Textbox, {"lines": 6}, section=section)
-        .info("used in Mixed mode. One line per checkpoint sub-family, e.g. 'pony: pony, sdxl' = "
+        .info("used when Mixed is selected above the LoRA list. One line per checkpoint sub-family, e.g. 'pony: pony, sdxl' = "
               "under a Pony checkpoint, Pony and SDXL LoRAs are full matches. "
               "Names: sdxl, pony, illustrious, noobai, sd15, flux1"),
     )
     shared.opts.add_option(
         "model_filter_related_opacity",
-        shared.OptionInfo(0.7, "Opacity of same-architecture, non-matching models", gr.Slider,
+        shared.OptionInfo(0.7, "Opacity of LoRAs of another sub-family", gr.Slider,
                           {"minimum": 0.1, "maximum": 1.0, "step": 0.05}, section=section)
         .info("the lightly dimmed level, e.g. an Illustrious LoRA under a Pony checkpoint"),
     )
@@ -326,6 +325,28 @@ def _write_presets_now() -> str | None:
 
 def _civitai_enabled() -> bool:
     return bool(getattr(shared.opts, "model_filter_civitai_enabled", False))
+
+
+# The switches above the LoRA list, and the settings they are kept in.
+_OPTIONS = {
+    "dim": "model_filter_unfit_dim",
+    "last": "model_filter_unfit_last",
+    "hide": "model_filter_unfit_hide",
+    "mode": "model_filter_mode",
+}
+
+
+def _read_options() -> dict:
+    return {name: getattr(shared.opts, key) for name, key in _OPTIONS.items()}
+
+
+def _write_option(name, value) -> bool:
+    key = _OPTIONS[name]
+    if getattr(shared.opts, key) != value:
+        if not shared.opts.set(key, value):
+            return False
+        shared.opts.save(shared.config_filename)
+    return True
 
 
 def _filter_config():
@@ -764,6 +785,7 @@ state.STATE.set_current_path_provider(_current_path)
 state.STATE.set_details_provider(_civitai_details)
 state.STATE.set_preset_arch_provider(_preset_arch)
 state.STATE.set_override_saver(_save_overrides)
+state.STATE.set_options(_read_options, _write_option)
 state.STATE.set_deleter(trash.Deleter(_delete_allowed, model_roots, _in_use, _after_delete))
 try:
     state.STATE.set_overrides(overrides.load(OVERRIDES_PATH))

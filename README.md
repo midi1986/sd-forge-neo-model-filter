@@ -34,7 +34,7 @@ uses it to reorder both pickers around whatever checkpoint is currently
 selected:
 
 - **LoRA cards** — compatible cards render normally; incompatible ones
-  are dimmed and sorted to the end of the pane.
+  are dimmed and sorted to the end of the pane, or hidden if you prefer.
 - **Checkpoint dropdown** — compatible checkpoints are listed first;
   incompatible ones keep their entry, gain an architecture label
   (e.g. `my_checkpoint   [flux]`), and sort last.
@@ -68,10 +68,16 @@ Both tabs show what was detected and let you filter by it:
 - **Filter chips above the cards** — one chip per group present in the
   tab, with its count. Click a chip to show only that group; click more
   to combine them; click **All** to clear. **all xl** selects every
-  SDXL-family group at once. In the LoRA tab, **Matching**
-  shows only the models that fully match the selected checkpoint. The
+  SDXL-family group at once. The
   chips work together with the tab's own search box, and the selection is
   remembered in the browser, shared between txt2img and img2img.
+- **LoRAs that don't fit** — the switches below the chips in the LoRA tab
+  say what happens to LoRAs that do not fit the selected checkpoint, and
+  how many there are: **Dim**, **Move down** (after the others) and
+  **Hide**, in any combination. A type you select with a chip is always
+  shown, even if it does not fit. **Strict / Mixed / Family** next to them
+  sets [how closely sub-families must match](#matching-modes-and-the-compatibility-table).
+  The switches take effect at once and are saved with the WebUI's settings.
 - **Status box** — a small **Model Filter** box at the end of the row
   with the checkpoint dropdown, at the top of the page. It is always
   there: `Scanning models…` during the architecture scan,
@@ -85,20 +91,18 @@ Checkpoint cards are badged and filterable but never dimmed or
 reordered: "compatible with the selected checkpoint" has no meaning for
 the list you choose the checkpoint from.
 
-### The never-hidden guarantee
+### Nothing is hidden unless you ask for it
 
-**Nothing is ever hidden.** A mismatched model is dimmed or pushed to the
-bottom, never removed from the list. This is a deliberate product
-decision: architecture detection is a heuristic, not a certainty, and a
-detection mistake must cost the user a moment of clarity — scrolling
-past a dimmed card, or past a labelled dropdown entry — never actual
-access to the model. If you ever need to reach a model this extension
-disagrees with, it is still exactly where the host would have put it.
+By default a mismatched model is dimmed and moved to the bottom, never
+removed from the list. Architecture detection is a heuristic, not a
+certainty, and a detection mistake should cost you a moment of scrolling,
+not access to the model.
 
-The filter chips are the one deliberate exception, and only because you
-click them: a chip hides the other groups until you click **All**. The
-extension never hides anything on its own, and a chip whose group has
-disappeared from the tab is dropped rather than left hiding everything.
+Only two things hide cards, and both are yours to click: the filter chips,
+until you click **All**, and the **Hide** switch, which shows the number of
+LoRAs it affects next to it. A model whose architecture is not known counts
+as fitting, and a chip whose group has disappeared from the tab is dropped
+rather than left hiding everything.
 
 ## Settings
 
@@ -107,16 +111,18 @@ Under **Settings → Model Filter**:
 | Setting | Default | Effect |
 |---|---|---|
 | `model_filter_enabled` | on | Master switch. Turn off to restore stock, unfiltered ordering in both pickers with the patches still installed (but idle). |
-| `model_filter_dim_opacity` | `0.35` | Opacity applied to dimmed (incompatible) LoRA cards. Clamped to the `[0.1, 1.0]` range in the browser regardless of what is stored, so a `0` set through the API or `config.json` can never make a dimmed card fully invisible — `1.0` effectively disables the visual dimming while keeping the reordering. |
+| `model_filter_dim_opacity` | `0.35` | Opacity applied to dimmed (incompatible) LoRA cards while **Dim** is on. Clamped to the `[0.1, 1.0]` range in the browser regardless of what is stored, so a `0` set through the API or `config.json` can never make a dimmed card fully invisible — `1.0` effectively disables the visual dimming while keeping the reordering. |
 | **Rescan models** (button) | — | Deletes the on-disk architecture cache and starts a fresh background scan of every `.safetensors` file under `models/Lora` and `models/Stable-diffusion`. It keeps the Civitai cache, so no file is hashed again. |
 | `model_filter_civitai_enabled` | off | Look up each model's sub-family on Civitai. While off, nothing is sent, but answers fetched earlier stay in use. Sends file hashes to civitai.com; see [Sub-families](#sub-families-optional-uses-civitai). |
 | `model_filter_guess` | on | Guess sub-families from training metadata and file names where Civitai has no answer. Nothing is sent. |
 | `model_filter_auto_preset_switch` | off | Switch the *UI Preset* dropdown to a preset of the selected checkpoint's architecture. |
 | `model_filter_allow_delete` | off | Add a **Delete…** button to the card popup and **Delete all LoRAs shown…** below the LoRA list; see [Deleting models](#deleting-models-optional). |
-| `model_filter_mode` | `Mixed` | How strictly sub-families must match: `Strict`, `Mixed` or `Family`. |
 | `model_filter_compat` | see below | The compatibility table used in `Mixed` mode. |
 | `model_filter_related_opacity` | `0.7` | Opacity of same-architecture cards whose sub-family is not a listed match. Clamped to `[0.1, 1.0]` like the setting above. |
 | **Ask Civitai again** (button) | — | Forgets every Civitai answer, keeps the hashes, and looks everything up again. Use it after a model you own has been published or re-categorised on Civitai. Does nothing while the lookup is off, and says so. |
+
+What happens to LoRAs that do not fit, and how strictly sub-families must
+match, is set with the switches above the LoRA list instead.
 
 All of this is meant to work without any configuration. If a single model
 is judged wrongly, click its badge and set it by hand; the compatibility
@@ -315,7 +321,8 @@ next time its list is rebuilt: its own refresh button, or a page reload.
 
 ### Matching modes and the compatibility table
 
-**Sub-family matching** chooses how strict a "full match" is:
+**Strict / Mixed / Family** above the LoRA list chooses how strict a "full
+match" is:
 
 - **Strict** — only the checkpoint's own sub-family.
 - **Mixed** (default) — the checkpoint's own sub-family plus whatever the

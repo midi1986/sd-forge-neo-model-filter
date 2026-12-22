@@ -95,6 +95,20 @@
     color: #fff;
 }
 
+/* The switches below the chips. */
+.model-filter-bar .model-filter-options {
+    flex: 1 0 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+}
+
+.model-filter-bar .model-filter-options span:not(:first-child) {
+    margin-left: 0.8rem;
+}
+
 .model-filter-status {
     margin-left: auto;
     font-size: 0.8rem;

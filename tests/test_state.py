@@ -84,11 +84,40 @@ class TestFilterState(unittest.TestCase):
         self.state.set_archs({"/models/a.safetensors": "flux"})
         self.assertEqual(self.state.arch_for("/models/./a.safetensors"), "flux")
 
+    def test_switches_are_read_checked_and_written(self):
+        self.assertIsNone(self.state.snapshot()["options"])
+        self.assertFalse(self.state.set_option("dim", True))
+        stored = {"dim": True, "last": False, "hide": False, "mode": "nonsense"}
+
+        def write(name, value):
+            stored[name] = value
+            return True
+
+        routes = {}
+
+        class App:
+            def get(self, url):
+                return lambda fn: routes.setdefault(url.rsplit("/", 1)[1], fn)
+            post = get
+
+        self.state.set_options(lambda: stored, write)
+        state.register_routes(App(), self.state)
+        self.assertEqual(self.state.snapshot()["options"], {"dim": True, "last": False, "hide": False, "mode": "Mixed"})
+        self.assertEqual(routes["options"]({"name": "hide", "value": True}), {"ok": True})
+        self.assertEqual(routes["options"]({"name": "mode", "value": "Family"}), {"ok": True})
+        before = dict(stored)
+        for bad in ({}, None, {"name": "hide", "value": 1}, {"name": "hide", "value": "true"}, {"name": "mode", "value": "x"},
+                    {"name": "mode", "value": ["Mixed"]}, {"name": "sd_model_checkpoint", "value": True}, {"name": ["dim"], "value": True}):
+            self.assertEqual(routes["options"](bad), {"ok": False}, bad)
+        self.assertEqual(stored, before)
+        self.state.set_options(lambda: {}, write)
+        self.assertIsNone(self.state.snapshot()["options"])
+
     def test_snapshot_shape_is_stable(self):
         self.assertEqual(
             sorted(self.state.snapshot()),
             ["arch", "can_delete", "civitai_complete", "civitai_done", "civitai_revision", "civitai_status",
-             "civitai_total", "deleted", "matches", "mode", "notice", "preset_arch", "scan_complete", "subarch"],
+             "civitai_total", "deleted", "matches", "mode", "notice", "options", "preset_arch", "scan_complete", "subarch"],
         )
 
     def test_preset_architecture_comes_from_its_provider(self):

@@ -307,6 +307,13 @@ const sandbox = {
         return Promise.resolve({ok: true, json() { return Promise.resolve(body()); }});
     },
     onUiLoaded(fn) { fn(); },
+    // The host's side of the sort buttons; filled in by the checks on it.
+    extraNetworksApplySort: {},
+    extraNetworksControlSortOnClick(event, tabname, page) {
+        event.target.parentNode.children.forEach((c) => c.classes.delete("extra-network-control--enabled"));
+        event.target.classes.add("extra-network-control--enabled");
+        setTimeout(() => sandbox.extraNetworksApplySort[tabname + "_" + page](), 1);
+    },
 };
 new Function(...Object.keys(sandbox), src)(...Object.values(sandbox));
 
@@ -992,6 +999,107 @@ async function next(newPayload) {
     opts.model_filter_enabled = true;
     await next(pony);
     check("enabled again: everything comes back", [Boolean(bar(lora)), badge("c_pony"), look("f_flux")], [true, "pony", "dim"]);
+
+    // Sorting by folder, on a pane of its own.
+    const styles = makePane("img2img_lora");
+    const inFolder = function (folder, name, arch, sub) {
+        const card = makeCard(styles, name, arch, sub);
+        card.attrs["data-sort-folder"] = "d:\nlora" + (folder ? "\n" + folder.replace("/", "\n") : "") + "\t" + name + "\t.safetensors";
+        return card;
+    };
+    // In the order of the host's "path" sort, which mixes a folder's own
+    // models with those of its subfolders.
+    inFolder("mix", "a1", "xl", "pony");
+    inFolder("mix/old", "a2", "xl", "illustrious");
+    inFolder("mix", "z3", "flux");
+    inFolder("only", "b4", "flux");
+    inFolder("pony", "c5", "flux");
+    inFolder("pony", "c6", "xl", "pony");
+    const hostOrder = styles.children.map((c) => c.name);
+    const controls = new FakeElement("div");
+    controls.id = "img2img_lora_controls";
+    root.appendChild(controls);
+    ["default", "name"].forEach(function (key) {
+        const b = new FakeElement("div");
+        b.id = "img2img_lora_extra_sort_" + (key === "name" ? "name" : "path");
+        b.className = "extra-network-control--sort" + (key === "default" ? " extra-network-control--enabled" : "");
+        b.dataset.sortkey = key;
+        b.addEventListener("click", function (event) { sandbox.extraNetworksControlSortOnClick(event, "img2img", "lora"); });
+        controls.appendChild(b);
+    });
+    const direction = new FakeElement("div");
+    direction.id = "img2img_lora_extra_sort_dir";
+    direction.dataset.sortdir = "Ascending";
+    controls.appendChild(direction);
+    const sortButtons = function () { return controls.children.filter((c) => c.dataset.sortkey).map((c) => c.dataset.sortkey).join(" "); };
+    const activeSort = function () { return controls.children.filter((c) => c.classes.has("extra-network-control--enabled")).map((c) => c.dataset.sortkey).join(" "); };
+    const sortBy = async function (key) { controls.children.find((c) => c.dataset.sortkey === key).click(); await settle(); await settle(); };
+    const hostSorts = function () {
+        const key = activeSort();
+        const value = (c) => key === "default" ? hostOrder.indexOf(c.name) : key === "name" ? c.name : c.attrs["data-sort-folder"];
+        const names = styles.children.slice().sort((a, b) => value(a) < value(b) ? -1 : value(a) > value(b) ? 1 : 0).map((c) => c.name);
+        if (direction.dataset.sortdir === "Descending") names.reverse();
+        hostSort(styles, names);
+    };
+    const switched = Object.assign({}, pony, {options: {dim: true, last: true, hide: false, mode: "Mixed"}});
+    const kept = Object.assign({}, switched, {options: Object.assign({}, switched.options, {last: false})});
+
+    await next(switched);
+    check("no folder sort before the host has set up its own", sortButtons(), "default name");
+    sandbox.extraNetworksApplySort.img2img_lora = hostSorts;
+    hostSorts();
+    await settle();
+    check("a folder button joins the host's sort buttons, not active", [sortButtons(), activeSort()], ["default folder name", "default"]);
+    check("other sorts: what does not fit comes last, whatever its folder", order(styles), "a1 c6 a2 z3 b4 c5");
+    await sortBy("folder");
+    check("by folder: folders stay whole, those with something that fits first, the rest last in each",
+        order(styles), "a1 z3 c6 c5 a2 b4");
+    await next(kept);
+    check("...without Move down simply folder by folder", order(styles), "a1 z3 a2 b4 c5 c6");
+    direction.dataset.sortdir = "Descending";
+    hostSorts();
+    await settle();
+    check("...and backwards", order(styles), "c6 c5 b4 a2 z3 a1");
+    direction.dataset.sortdir = "Ascending";
+    hostSorts();
+    await settle();
+    // The new sort can be the very order already on the page, there because
+    // of Move down. It must be adopted all the same.
+    await next(switched);
+    await sortBy("name");
+    const byLevel = order(styles);
+    const pathOrder = hostOrder.splice(0, hostOrder.length, ...byLevel.split(" "));
+    await sortBy("default");
+    await next(kept);
+    check("a sort that changes nothing on the page still counts", [byLevel, order(styles)], ["a1 c6 a2 b4 c5 z3", "a1 c6 a2 b4 c5 z3"]);
+    hostOrder.splice(0, hostOrder.length, ...pathOrder);
+    await sortBy("name");
+    await sortBy("folder");
+    const shown = order(styles);
+    styles.children.filter((c) => /^[cz]/.test(c.name)).forEach((c) => c.remove());
+    observerCallback(pendingRecords.splice(0));
+    await settle();
+    await sortBy("name");
+    check("changing to another sort gives that sort", [shown, order(styles)], ["a1 z3 a2 b4 c5 c6", "a1 a2 b4"]);
+    await sortBy("folder");
+    check("the choice is remembered", JSON.parse(store["model-filter-sort"]).img2img_lora, true);
+
+    // The host rebuilds its controls (page load): the choice comes back.
+    controls.querySelector(".model-filter-sort-folder").remove();
+    controls.children[0].classes.add("extra-network-control--enabled");
+    hostSort(styles, ["b4", "a2", "a1"]);
+    await settle();
+    await settle();
+    check("...and applied to new buttons", [sortButtons(), activeSort(), order(styles)], ["default folder name", "folder", "a1 a2 b4"]);
+    opts.model_filter_enabled = false;
+    await next(kept);
+    check("disabled: the button is gone and the host's default sort active", [sortButtons(), activeSort()], ["default name", "default"]);
+    opts.model_filter_enabled = true;
+    await next(kept);
+    await settle();
+    check("...enabled again: back as it was", [sortButtons(), activeSort()], ["default folder name", "folder"]);
+    await sortBy("name");
+    check("another sort is remembered too", JSON.parse(store["model-filter-sort"]).img2img_lora, false);
 
     console.log(failed ? "\n" + failed + " check(s) failed" : "\nall checks passed");
     process.exit(failed ? 1 : 0);

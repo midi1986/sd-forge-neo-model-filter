@@ -85,6 +85,14 @@
         ["Family", "Ignore sub-families: every LoRA of the same architecture fits"],
     ];
     const STORAGE_KEY = "model-filter-selection";
+    // "Sort by folder", added to the host's own sort buttons. The host does
+    // the sorting; it only needs a button naming the data-sort-... attribute
+    // to go by, which the server adds to the cards (lib_model_filter/patches.py).
+    const SORT_CLASS = "model-filter-sort-folder";
+    const SORT_KEY = "folder";
+    const SORT_STORAGE_KEY = "model-filter-sort";
+    const HOST_SORT_CLASS = "extra-network-control--sort";
+    const HOST_ENABLED_CLASS = "extra-network-control--enabled";
     // Panes that hold models. Only these get a bar; only LoRA panes are
     // dimmed and reordered, because "compatible with the selected
     // checkpoint" means nothing for the list you pick the checkpoint from.
@@ -125,6 +133,8 @@
     let optionsPending = 0;
     // Until December 2026 "hide" was a chip kept in this browser.
     let legacyHide = false;
+    // Panes ("txt2img_lora") sorted by folder, remembered in the browser.
+    let folderSorted = {};
     let observer = null;
     const observedContainers = new WeakSet();
     // Containers whose card order was last written by the host (its sort,
@@ -202,6 +212,7 @@
         ).forEach(function (el) {
             el.remove();
         });
+        removeSortButtons();
         closePopup();
         bulkBars = {};
     }
@@ -283,7 +294,9 @@
     //    have already grouped. The DOM order is then *our* order, so
     //    re-reading it would lose the host's. Keep the remembered
     //    positions and slot each new card in next to its neighbour.
-    function hostOrdered(container, cards) {
+    // A sort button clicked since the last pass also means that the DOM
+    // order is the host's, even if it happens to be the one we left.
+    function hostOrdered(container, cards, sortChanged) {
         const touched = hostTouched.has(container);
         hostTouched.delete(container);
 
@@ -296,7 +309,7 @@
             return cards.slice();
         }
         if (stamped === cards.length) {
-            if (touched && !sameAsLastWritten(container, cards)) {
+            if (sortChanged || (touched && !sameAsLastWritten(container, cards))) {
                 restamp(cards);
                 return cards.slice();
             }
@@ -320,6 +333,79 @@
         // Back to whole numbers, so repeated half-steps never collide.
         restamp(ordered);
         return ordered;
+    }
+
+    // --- sorting by folder --------------------------------------------------
+
+    // Adds the button where it is missing, and returns which of the sort
+    // buttons is active ("folder Ascending"), or "" while unknown.
+    function updateSort(container, cards) {
+        const id = String(container.id || "").replace(/_cards$/, "");
+        const names = /^(txt2img|img2img)_(.+)$/.exec(id);
+        const byName = gradioApp().querySelector("#" + id + "_extra_sort_name");
+        // The host sets its controls up some time after the page is loaded.
+        if (!names || !byName || typeof extraNetworksApplySort === "undefined" || !extraNetworksApplySort[id]) return "";
+        const controls = byName.parentNode;
+        let sortButton = controls.querySelector("." + SORT_CLASS);
+        if (!sortButton && cards.length && cards[0].hasAttribute("data-sort-folder")) {
+            sortButton = document.createElement("div");
+            sortButton.className = HOST_SORT_CLASS + " " + SORT_CLASS;
+            sortButton.dataset.sortkey = SORT_KEY;
+            sortButton.title = "Sort by folder, then by name";
+            const icon = document.createElement("i");
+            icon.className = "extra-network-control--icon extra-network-control--sort-icon";
+            sortButton.appendChild(icon);
+            sortButton.addEventListener("click", function (event) {
+                extraNetworksControlSortOnClick(event, names[1], names[2]);
+            });
+            controls.insertBefore(sortButton, byName);
+            if (folderSorted[id]) {
+                sortButton.click();
+                return "";  // the host sorts in a moment
+            }
+        }
+        const active = controls.querySelector("." + HOST_SORT_CLASS + "." + HOST_ENABLED_CLASS);
+        const key = active ? active.dataset.sortkey : "";
+        if (sortButton && Boolean(folderSorted[id]) !== (key === SORT_KEY)) {
+            folderSorted[id] = key === SORT_KEY;
+            store(SORT_STORAGE_KEY, folderSorted);
+        }
+        const direction = gradioApp().querySelector("#" + id + "_extra_sort_dir");
+        return key + " " + (direction ? direction.dataset.sortdir : "");
+    }
+
+    function removeSortButtons() {
+        gradioApp().querySelectorAll("." + SORT_CLASS).forEach(function (sortButton) {
+            const controls = sortButton.parentNode;
+            const wasActive = sortButton.classList.contains(HOST_ENABLED_CLASS);
+            sortButton.remove();
+            // Back to the host's default, or nothing would be selected.
+            const byPath = wasActive && controls.querySelector("." + HOST_SORT_CLASS);
+            if (byPath) byPath.click();
+        });
+    }
+
+    // The cards in the order to show them, from the host's order.
+    // ``levels`` gives each card's cardLevel, or 0 for all when nothing is
+    // to be moved down. Sorted by folder, a folder stays in one piece:
+    // folders with something that fits come first, and what does not fit
+    // comes last within its folder.
+    function arrange(cards, levels, byFolder) {
+        const folders = new Map();
+        cards.forEach(function (card, index) {
+            const key = byFolder ? String(card.getAttribute("data-sort-folder")).split("\t")[0] : "";
+            if (!folders.has(key)) folders.set(key, [[], [], []]);
+            folders.get(key)[levels[index]].push(card);
+        });
+        if (!byFolder) return [].concat(...(folders.get("") || []));
+        const ranked = [[], [], []];
+        folders.forEach(function (parts) {
+            const best = parts.findIndex(function (part) {
+                return part.length > 0;
+            });
+            ranked[best].push(...parts[0], ...parts[1], ...parts[2]);
+        });
+        return [].concat(...ranked);
     }
 
     // 0 = full match, 1 = same architecture but not a listed sub-family
@@ -980,7 +1066,21 @@
         return selections[key];
     }
 
+    function store(key, value) {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+            // Private window, storage disabled: it simply does not survive
+            // a reload.
+        }
+    }
+
     function loadSelections() {
+        try {
+            folderSorted = Object.assign({}, JSON.parse(localStorage.getItem(SORT_STORAGE_KEY) || "{}"));
+        } catch (err) {
+            folderSorted = {};
+        }
         try {
             const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
             if (stored && typeof stored === "object") {
@@ -998,12 +1098,7 @@
     }
 
     function saveSelections() {
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(selections));
-        } catch (err) {
-            // Private window, storage disabled: the selection simply does
-            // not survive a reload.
-        }
+        store(STORAGE_KEY, selections);
     }
 
     function onChipClick(container, group) {
@@ -1356,9 +1451,13 @@
             if (pruned) saveSelections();
             const anyGroup = Object.keys(selection.groups).length > 0;
 
-            const levels = [[], [], []];
+            const sort = updateSort(container, cards);
+            const ordered = hostOrdered(container, cards, container.modelFilterSort !== undefined
+                && sort !== "" && container.modelFilterSort !== sort);
+            container.modelFilterSort = sort;
+            const levels = [];
             let matchingCount = 0;
-            hostOrdered(container, cards).forEach(function (card) {
+            ordered.forEach(function (card) {
                 const group = cardGroup(card);
                 const level = dimming ? cardLevel(card) : 0;
                 card.classList.toggle(DIM_CLASS, options.dim === true && level === 2);
@@ -1369,7 +1468,7 @@
                 // hiding it as well would leave an empty list.
                 const hide = anyGroup ? !selection.groups[group] : options.hide === true && level !== 0;
                 card.classList.toggle(HIDDEN_CLASS, hide);
-                levels[options.last === true ? level : 0].push(card);
+                levels.push(options.last === true ? level : 0);
             });
 
             container.modelFilterBarArgs = [counts, matchingCount, cards.length, dimming, groupArch];
@@ -1378,7 +1477,7 @@
             container.modelFilterKey = passKey(selection);
             container.modelFilterCount = container.children.length;
 
-            const desired = levels[0].concat(levels[1], levels[2]);
+            const desired = arrange(ordered, levels, sort.split(" ")[0] === SORT_KEY);
             container.modelFilterLastOrder = desired;
             let alreadyOrdered = true;
             for (let i = 0; i < desired.length; i++) {

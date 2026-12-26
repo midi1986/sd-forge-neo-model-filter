@@ -37,6 +37,34 @@ class FakeUiExtraNetworksModule:
         self.extra_pages.append(page)
 
 
+class FolderSortKey(unittest.TestCase):
+    def check(self, wanted):
+        """``wanted`` in order; every folder's models must come out together."""
+        keys = [patches.folder_sort_key(p) for p in wanted]
+        self.assertEqual([wanted[keys.index(k)] for k in sorted(keys)], wanted)
+
+    def test_a_folders_models_stay_together_before_its_subfolders(self):
+        self.check(["/m/Lora/a.safetensors", "/m/Lora/z.safetensors",
+                    "/m/Lora/chars/b.safetensors", "/m/Lora/chars/y.safetensors",
+                    "/m/Lora/chars/m/1.safetensors", "/m/Lora/chars 2/a.safetensors",
+                    "/m/Lora/chars-old/a.safetensors", "/m/Lora/Styles/a.safetensors"])
+
+    def test_names_as_a_person_would_sort_them(self):
+        self.check(["/m/v2.safetensors", "/m/V2 b.safetensors", "/m/v2-b.safetensors", "/m/v10.safetensors",
+                    "/m/x 2/a.safetensors", "/m/x 010/a.safetensors"])
+
+    def test_windows_paths_and_the_folder_part(self):
+        key = patches.folder_sort_key("D:\\models/Lora\\Chars\\Name.v1.safetensors")
+        self.assertEqual(key.split("\t")[0], "d:\nmodels\nlora\nchars")
+        self.assertEqual(key.split("\t")[1:], ["name.v000000000001", ".safetensors"])
+
+    def test_every_card_gets_it(self):
+        page = FakePage()
+        patches.patch_lora_page([page], arch_for, logging.getLogger("test-model-filter"))
+        item = page.create_item("thing", index=3)
+        self.assertEqual(item["sort_keys"]["folder"], patches.folder_sort_key("/models/Lora/thing.safetensors"))
+
+
 class TestPatchLoraPage(unittest.TestCase):
     """Tests for the low-level, single-shot helper: given a snapshot of
     the pages list, wrap the lora page found in it right now."""

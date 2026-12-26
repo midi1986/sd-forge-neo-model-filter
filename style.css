@@ -337,3 +337,9 @@
     opacity: 0.8;
     overflow-wrap: anywhere;
 }
+
+/* "Sort by folder" among the host's sort buttons, which give it everything
+   but its picture: a folder with lines in it. */
+.extra-network-control .model-filter-sort-folder .extra-network-control--sort-icon {
+    mask-image: url('data:image/svg+xml,<svg viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M3 18V6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 11.5h8M8 15.5h5"/></svg>');
+}

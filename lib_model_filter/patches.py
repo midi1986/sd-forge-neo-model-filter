@@ -38,6 +38,9 @@ every cold start and reload.
 
 from __future__ import annotations
 
+import os
+import re
+
 _ITEM_PATCH_FLAG = "_model_filter_patched"
 
 # Extra-networks pages whose cards are tagged, by ``page.name`` (the page
@@ -50,6 +53,23 @@ _ITEM_PATCH_FLAG = "_model_filter_patched"
 TAGGED_PAGES: tuple[str, ...] = ("lora", "checkpoints")
 _REGISTER_PATCH_FLAG = "_model_filter_register_patched"
 _REFRESH_MODELS_PATCH_FLAG = "_model_filter_refresh_models_patched"
+
+
+def folder_sort_key(filename: str) -> str:
+    """The text the frontend's "Sort by folder" compares: folder, then file
+    name, so that a folder's models are never apart. (Comparing whole paths
+    puts "a/sub/x" between "a/b" and "a/z".)
+
+    The host compares it character by character. Therefore numbers are
+    padded ("v2" before "v10"), and the two separators sort before anything
+    a name can start with, the one between folder and name first: a
+    folder's own models come before those in its subfolders."""
+    def natural(text):
+        return re.sub(r"[0-9]+", lambda m: m[0].lstrip("0").zfill(12), text.lower())
+
+    *folders, name = re.split(r"[\\/]+", filename)
+    stem, extension = os.path.splitext(name)
+    return "\n".join(map(natural, folders)) + "\t" + natural(stem) + "\t" + extension.lower()
 
 
 def _wrap_create_item(page, arch_for, logger, subarch_for=None, source_for=None) -> bool:
@@ -79,6 +99,7 @@ def _wrap_create_item(page, arch_for, logger, subarch_for=None, source_for=None)
             if "arch" in (item.get("sort_keys") or {}):
                 return item
             item.setdefault("sort_keys", {})["arch"] = arch_for(item["filename"])
+            item["sort_keys"]["folder"] = folder_sort_key(item["filename"])
         except Exception:
             logger.warning(
                 "model-filter: arch injection failed; leaving item untouched",

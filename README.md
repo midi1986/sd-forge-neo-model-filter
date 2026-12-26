@@ -71,6 +71,14 @@ Both tabs show what was detected and let you filter by it:
   SDXL-family group at once. The
   chips work together with the tab's own search box, and the selection is
   remembered in the browser, shared between txt2img and img2img.
+- **Sort by folder** — an additional sort button (folder with lines) next
+  to the WebUI's own. It keeps the models of a folder together: sorted by
+  folder, then by name, a folder's own models before those in its
+  subfolders. The WebUI's *Sort by path* mixes those two, and *Sort by name*
+  ignores folders. With **Move down** on, folders still stay whole: the
+  ones that contain something that fits come first, and what does not fit
+  comes last within its folder. The browser remembers the choice, for each
+  tab.
 - **LoRAs that don't fit** — the switches below the chips in the LoRA tab
   say what happens to LoRAs that do not fit the selected checkpoint, and
   how many there are: **Dim**, **Move down** (after the others) and

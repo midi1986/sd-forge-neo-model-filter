@@ -71,7 +71,7 @@
         filename: "guessed from the file name",
     };
     const OPTIONS_CLASS = "model-filter-options";
-    // The switches below the chips: what to do with LoRAs that do not fit
+    // The switches above the chips: what to do with LoRAs that do not fit
     // the selected checkpoint. Stored by the server with its settings.
     const UNFIT_SWITCHES = [
         ["dim", "Dim", "Show LoRAs that do not fit the selected checkpoint faded"],
@@ -529,24 +529,15 @@
         container.modelFilterFolders = null;
     }
 
-    // "Folders (56): Close all, Open all", the last row above the cards.
-    function updateFoldersRow(container) {
-        const pane = container.closest(".extra-network-pane");
-        const bar = pane ? pane.modelFilterBar : null;
-        if (!bar) return;
-        const count = container.modelFilterFolders ? container.modelFilterFolders.size : 0;
-        if (bar.modelFilterFolderCount === count) return;
-        bar.modelFilterFolderCount = count;
-        const old = bar.querySelector("." + FOLDERS_CLASS);
-        if (old) old.remove();
-        if (!count) return;
-        const row = document.createElement("div");
-        row.className = FOLDERS_CLASS;
+    // "Folders (56): Close all, Open all", in the options row.
+    function addFolderButtons(row, container, count) {
+        const group = document.createElement("div");
+        group.className = FOLDERS_CLASS;
         const label = document.createElement("span");
         label.textContent = "Folders (" + count + "):";
-        row.appendChild(label);
+        group.appendChild(label);
         [["Close all", true], ["Open all", false]].forEach(function (entry) {
-            button(row, entry[0], function () {
+            button(group, entry[0], function () {
                 const closed = closedFolders(container);
                 container.modelFilterFolders.forEach(function (folder, key) {
                     if (entry[1]) closed[key] = true;
@@ -555,7 +546,7 @@
                 foldersChanged();
             }).className = CHIP_CLASS;
         });
-        bar.appendChild(row);
+        row.appendChild(group);
     }
 
     // 0 = full match, 1 = same architecture but not a listed sub-family
@@ -1325,17 +1316,18 @@
         });
     }
 
-    // The row of switches, below the chips. Only where cards are compared
+    // The row of switches, above the chips. Only where cards are compared
     // with a checkpoint, and only if the server can store them.
-    function updateOptionsRow(bar, dimming, unfit) {
+    function updateOptionsRow(bar, container, dimming, unfit) {
         const wanted = dimming && Boolean(lastPayload && lastPayload.options);
-        const signature = wanted ? JSON.stringify([options, unfit]) : "";
+        const folders = container.modelFilterFolders ? container.modelFilterFolders.size : 0;
+        const signature = wanted || folders ? JSON.stringify([wanted && options, unfit, folders]) : "";
         if (bar.modelFilterOptionsSignature === signature) return;
         bar.modelFilterOptionsSignature = signature;
         bar.querySelectorAll("." + OPTIONS_CLASS).forEach(function (el) {
             el.remove();
         });
-        if (!wanted) return;
+        if (!signature) return;
 
         const row = document.createElement("div");
         row.className = OPTIONS_CLASS;
@@ -1349,19 +1341,22 @@
             el.className = CHIP_CLASS + (active ? " " + CHIP_ACTIVE_CLASS : "");
             el.title = title;
         }
-        label("LoRAs that don't fit (" + unfit + "):");
-        UNFIT_SWITCHES.forEach(function (entry) {
-            option(entry[1], entry[2], options[entry[0]] === true, function () {
-                setOption(entry[0], options[entry[0]] !== true);
+        if (wanted) {
+            label("LoRAs that don't fit (" + unfit + "):");
+            UNFIT_SWITCHES.forEach(function (entry) {
+                option(entry[1], entry[2], options[entry[0]] === true, function () {
+                    setOption(entry[0], options[entry[0]] !== true);
+                });
             });
-        });
-        label("Sub-families:");
-        MODES.forEach(function (entry) {
-            option(entry[0], entry[1], options.mode === entry[0], function () {
-                if (options.mode !== entry[0]) setOption("mode", entry[0]);
+            label("Sub-families:");
+            MODES.forEach(function (entry) {
+                option(entry[0], entry[1], options.mode === entry[0], function () {
+                    if (options.mode !== entry[0]) setOption("mode", entry[0]);
+                });
             });
-        });
-        bar.insertBefore(row, bar.querySelector("." + FOLDERS_CLASS));
+        }
+        if (folders) addFolderButtons(row, container, folders);
+        bar.insertBefore(row, bar.firstChild);
     }
 
     // What is happening in the background, in words, or "" when nothing is.
@@ -1497,17 +1492,13 @@
             return members[arch].length > 1;
         }).sort();
 
-        updateOptionsRow(bar, dimming, total - matchingCount);
+        updateOptionsRow(bar, container, dimming, total - matchingCount);
         const signature = JSON.stringify([groups, counts, total, dimming, selection, status, families]);
         if (bar.modelFilterSignature === signature) return;
         bar.modelFilterSignature = signature;
 
-        const rows = Array.from(bar.children).filter(function (el) {
-            return el.classList.contains(OPTIONS_CLASS) || el.classList.contains(FOLDERS_CLASS);
-        });
-        const row = rows[0] || null;
         Array.from(bar.children).forEach(function (el) {
-            if (rows.indexOf(el) === -1) el.remove();
+            if (!el.classList.contains(OPTIONS_CLASS)) el.remove();
         });
 
         function addChip(group, text, count, active, title) {
@@ -1527,7 +1518,7 @@
                 event.stopPropagation();
                 onChipOnly(container, group);
             });
-            bar.insertBefore(chip, row);
+            bar.appendChild(chip);
         }
 
         if (groups.length) {
@@ -1554,7 +1545,7 @@
         const statusEl = document.createElement("span");
         statusEl.className = STATUS_CLASS;
         statusEl.textContent = status;
-        bar.insertBefore(statusEl, row);
+        bar.appendChild(statusEl);
     }
 
     // Per card container: tag every card with a badge, apply the chip
@@ -1657,8 +1648,6 @@
             });
 
             container.modelFilterBarArgs = [counts, matchingCount, cards.length, dimming, groupArch];
-            updateBar(container, ...container.modelFilterBarArgs);
-            ensureBulkBar(container);
             container.modelFilterKey = passKey(selection);
 
             const byFolder = sort.split(" ")[0] === SORT_KEY;
@@ -1668,7 +1657,8 @@
             if (byFolder) nodes = withHeadings(container, desired);
             else removeHeadings(container);
             updateHeadings(container);
-            updateFoldersRow(container);
+            updateBar(container, ...container.modelFilterBarArgs);
+            ensureBulkBar(container);
 
             // Only what is out of place is a reason to write: this also runs
             // when nothing but the chips changed.

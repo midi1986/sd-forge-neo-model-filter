@@ -82,10 +82,10 @@ Both tabs show what was detected and let you filter by it:
   tab.
 - **Folder headings** — when sorted by folder, every folder has a heading
   with the number of models shown. Click it to close or open the folder, or
-  use **Close all** / **Open all** above the list. Closed folders are
+  use **Close all** / **Open all** in the top line above the list. Closed folders are
   remembered. While you search, folders are open, so that no result is
   overlooked.
-- **LoRAs that don't fit** — the switches below the chips in the LoRA tab
+- **LoRAs that don't fit** — the switches above the chips in the LoRA tab
   say what happens to LoRAs that do not fit the selected checkpoint, and
   how many there are: **Dim**, **Move down** (after the others) and
   **Hide**, in any combination. A type you select with a chip is always

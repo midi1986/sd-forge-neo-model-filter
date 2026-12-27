@@ -480,7 +480,7 @@ async function next(newPayload) {
     await next(served);
     check("switches show the stored values and how many LoRAs do not fit",
         [switches(), row(lora).children[0].textContent], ["Dim Move down Mixed", "LoRAs that don't fit (3):"]);
-    check("...below the chips, and only for LoRAs", [bar(lora).children.slice(-1)[0] === row(lora), row(checkpoints)], [true, null]);
+    check("...above the chips, and only for LoRAs", [bar(lora).children[0] === row(lora), row(checkpoints)], [true, null]);
     const grouped = order(lora);
     const label = (name) => ["fits-partly", "fits-not"].filter((c) => find(name).classes.has("model-filter-" + c)).join(" ");
     check("what is moved down is labelled", ["a_pony", "b_illu", "f_flux", "h_unknown"].map(label), ["", "fits-partly", "fits-not", ""]);
@@ -1093,8 +1093,9 @@ async function next(newPayload) {
     const stylesChip = (group) => chip(styles, group);
     check("each folder has a heading with its number of cards", layout(),
         "[\u25be MIX (2)] a1 z3 [\u25be PONY (2)] c6 c5 [\u25be MIX/OLD (1)] a2 [\u25be ONLY (1)] b4");
-    check("the folders row is the last one above the list",
-        [foldersRow().children[0].textContent, bar(styles).children.slice(-1)[0] === foldersRow()], ["Folders (4):", true]);
+    check("the folder buttons are in the row with the other switches, above the chips",
+        [foldersRow().children[0].textContent, foldersRow().parentNode === row(styles), bar(styles).children[0] === row(styles)],
+        ["Folders (4):", true, true]);
     const written = pendingRecords.length;
     const sameHeading = heading("PONY");
     await next(switched);
@@ -1153,8 +1154,12 @@ async function next(newPayload) {
     heading("PONY").click();
     check("...and otherwise does not scroll", styles.scrollTop, 500);
 
+    await next(Object.assign({}, kept, {arch: null, preset_arch: null}));
+    check("without anything to compare with, as for checkpoints, only the folder buttons are there",
+        [row(styles).children.length, row(styles).children[0] === foldersRow()], [1, true]);
     await next(kept);
-    check("a changed option leaves the folders row last", bar(styles).children.slice(-1)[0] === foldersRow(), true);
+    check("a changed option leaves the switches above the chips, folder buttons last",
+        [bar(styles).children[0] === row(styles), row(styles).children.slice(-1)[0] === foldersRow()], [true, true]);
     check("...without Move down simply folder by folder", order(styles), "a1 z3 a2 b4 c5 c6");
     direction.dataset.sortdir = "Descending";
     hostSorts();

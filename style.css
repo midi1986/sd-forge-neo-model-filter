@@ -157,10 +157,13 @@
     color: #fff;
 }
 
-/* The switches below the chips. */
+/* The switches above the chips. */
+.model-filter-bar .model-filter-options {
+    flex: 1 0 100%;
+}
+
 .model-filter-bar .model-filter-options,
 .model-filter-bar .model-filter-folders {
-    flex: 1 0 100%;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -168,7 +171,8 @@
     font-size: 0.85rem;
 }
 
-.model-filter-bar .model-filter-options span:not(:first-child) {
+.model-filter-bar .model-filter-options span:not(:first-child),
+.model-filter-bar .model-filter-folders:not(:first-child) {
     margin-left: 0.8rem;
 }
 

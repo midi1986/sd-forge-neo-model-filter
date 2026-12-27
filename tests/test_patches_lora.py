@@ -58,11 +58,27 @@ class FolderSortKey(unittest.TestCase):
         self.assertEqual(key.split("\t")[0], "d:\nmodels\nlora\nchars")
         self.assertEqual(key.split("\t")[1:], ["name.v000000000001", ".safetensors"])
 
+    def test_the_heading(self):
+        roots = ["/m/Lora", "/other/Lo"]
+        for path, label in (("/m/Lora/a.safetensors", "Lora"), ("/m/Lora/Chars/Old/a.safetensors", "Chars/Old"),
+                            ("/other/Lo/X/a.safetensors", "X"), ("/m/Lora2/a.safetensors", "Lora2")):
+            self.assertEqual(patches.folder_label(path, roots), label)
+
+    def test_a_page_without_folders_keeps_its_tags(self):
+        page = FakePage()
+        page.allowed_directories_for_previews = lambda: 1 / 0
+        patches.patch_lora_page([page], arch_for, logging.getLogger("test-model-filter"))
+        with self.assertLogs("test-model-filter", "WARNING"):
+            keys = page.create_item("thing")["sort_keys"]
+        self.assertEqual((keys["arch"], "folder" in keys, "dir" in keys), ("xl", True, False))
+
     def test_every_card_gets_it(self):
         page = FakePage()
+        page.allowed_directories_for_previews = lambda: ["/models/Lora"]
         patches.patch_lora_page([page], arch_for, logging.getLogger("test-model-filter"))
         item = page.create_item("thing", index=3)
         self.assertEqual(item["sort_keys"]["folder"], patches.folder_sort_key("/models/Lora/thing.safetensors"))
+        self.assertEqual(item["sort_keys"]["dir"], "Lora")
 
 
 class TestPatchLoraPage(unittest.TestCase):

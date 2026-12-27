@@ -15,6 +15,11 @@ const src = fs.readFileSync(path.join(__dirname, "..", "javascript", "model_filt
 
 // --- a very small DOM ------------------------------------------------------
 
+// Every wait, in the script and in the checks, is this much shorter: they
+// keep their order, and the whole run takes seconds.
+const SPEED = 5;
+const later = function (fn, ms) { return setTimeout(fn, (ms || 0) / SPEED); };
+
 let pendingRecords = [];
 let attributeReads = 0;
 let observerCallback = null;
@@ -206,6 +211,7 @@ let refreshClicks = [];
 
 // What the host's own applySort does: rewrite the container in its order.
 function hostSort(container, order) {
+    container.querySelectorAll(".model-filter-folder").forEach((heading) => heading.remove());
     order.forEach(function (name) {
         container.appendChild(container.children.find((card) => card.name === name));
     });
@@ -278,7 +284,7 @@ const sandbox = {
     // The script polls with setInterval(refresh, ...): keep the function so
     // the checks below can drive each poll by hand.
     setInterval(fn) { poll = fn; },
-    setTimeout, clearTimeout,
+    setTimeout: later, clearTimeout,
     fetch(url, options) {
         requests.push({url: String(url), options: options || null});
         if (lateState && /\/state$/.test(String(url))) {
@@ -312,15 +318,15 @@ const sandbox = {
     extraNetworksControlSortOnClick(event, tabname, page) {
         event.target.parentNode.children.forEach((c) => c.classes.delete("extra-network-control--enabled"));
         event.target.classes.add("extra-network-control--enabled");
-        setTimeout(() => sandbox.extraNetworksApplySort[tabname + "_" + page](), 1);
+        later(() => sandbox.extraNetworksApplySort[tabname + "_" + page](), 1);
     },
 };
 new Function(...Object.keys(sandbox), src)(...Object.values(sandbox));
 
 // --- helpers ----------------------------------------------------------------
 
-const settle = function () { return new Promise(function (resolve) { setTimeout(resolve, 200); }); };
-const order = function (container) { return container.children.map((card) => card.name).join(" "); };
+const settle = function () { return new Promise(function (resolve) { later(resolve, 200); }); };
+const order = function (container) { return container.children.filter((c) => c.name).map((card) => card.name).join(" "); };
 const visible = function (container) {
     return container.children.filter((card) => !card.classes.has("model-filter-hidden")).map((card) => card.name).join(" ");
 };
@@ -436,6 +442,24 @@ async function next(newPayload) {
     await settle();
     check("clicking a selected group again removes it", visible(lora), "b_illu d_illu");
 
+    const rightClick = async function (group) {
+        let prevented = false;
+        chip(lora, group).dispatchEvent({type: "contextmenu", preventDefault() { prevented = true; }, stopPropagation() {}});
+        await settle();
+        return prevented;
+    };
+    check("a right click selects that group alone, without the browser's menu",
+        [await rightClick("pony"), visible(lora)], [true, "a_pony c_pony"]);
+    await rightClick("pony");
+    check("...and does not take it out again", visible(lora), "a_pony c_pony");
+    chip(lora, "flux").click();
+    await rightClick("arch:xl");
+    check("...a whole architecture likewise", visible(lora), "a_pony c_pony e_sdxl g_plain b_illu d_illu");
+    await rightClick("__all__");
+    check("...and All shows everything", visible(lora), order(lora));
+    chip(lora, "illustrious").click();
+    await settle();
+
     chip(lora, "__all__").click();
     await settle();
     check("All clears the selection", visible(lora), order(lora));
@@ -458,7 +482,10 @@ async function next(newPayload) {
         [switches(), row(lora).children[0].textContent], ["Dim Move down Mixed", "LoRAs that don't fit (3):"]);
     check("...below the chips, and only for LoRAs", [bar(lora).children.slice(-1)[0] === row(lora), row(checkpoints)], [true, null]);
     const grouped = order(lora);
+    const label = (name) => ["fits-partly", "fits-not"].filter((c) => find(name).classes.has("model-filter-" + c)).join(" ");
+    check("what is moved down is labelled", ["a_pony", "b_illu", "f_flux", "h_unknown"].map(label), ["", "fits-partly", "fits-not", ""]);
     await flip("Move down");
+    check("...and only then", [label("b_illu"), label("f_flux")], ["", ""]);
     check("Move down off: the host's own order, still dimmed",
         [order(lora), look("f_flux"), look("b_illu"), switches()], ["a_pony b_illu c_pony d_illu e_sdxl f_flux g_plain h_unknown", "dim", "related", "Dim Mixed"]);
     await flip("Dim");
@@ -677,7 +704,7 @@ async function next(newPayload) {
         return Boolean(b);
     };
     const deletes = function () { return requests.filter((r) => r.url.indexOf("/delete") !== -1).length; };
-    const armed = function () { return new Promise(function (resolve) { setTimeout(resolve, 650); }); };
+    const armed = function () { return new Promise(function (resolve) { later(resolve, 650); }); };
     infoReply = {found: true, arch: "xl", subarch: "pony", source: "civitai", choices: []};
     await openAt("c_pony", 210, 310);
     check("no Delete button unless the server offers it", press("Delete\u2026"), false);
@@ -1004,6 +1031,7 @@ async function next(newPayload) {
     const styles = makePane("img2img_lora");
     const inFolder = function (folder, name, arch, sub) {
         const card = makeCard(styles, name, arch, sub);
+        card.attrs["data-sort-dir"] = folder ? folder.toUpperCase() : "Lora";
         card.attrs["data-sort-folder"] = "d:\nlora" + (folder ? "\n" + folder.replace("/", "\n") : "") + "\t" + name + "\t.safetensors";
         return card;
     };
@@ -1037,7 +1065,7 @@ async function next(newPayload) {
     const hostSorts = function () {
         const key = activeSort();
         const value = (c) => key === "default" ? hostOrder.indexOf(c.name) : key === "name" ? c.name : c.attrs["data-sort-folder"];
-        const names = styles.children.slice().sort((a, b) => value(a) < value(b) ? -1 : value(a) > value(b) ? 1 : 0).map((c) => c.name);
+        const names = styles.children.filter((c) => c.name).sort((a, b) => value(a) < value(b) ? -1 : value(a) > value(b) ? 1 : 0).map((c) => c.name);
         if (direction.dataset.sortdir === "Descending") names.reverse();
         hostSort(styles, names);
     };
@@ -1051,10 +1079,82 @@ async function next(newPayload) {
     await settle();
     check("a folder button joins the host's sort buttons, not active", [sortButtons(), activeSort()], ["default folder name", "default"]);
     check("other sorts: what does not fit comes last, whatever its folder", order(styles), "a1 c6 a2 z3 b4 c5");
+    chip(styles, "__all__").click();  // still selected from the checks above
     await sortBy("folder");
     check("by folder: folders stay whole, those with something that fits first, the rest last in each",
         order(styles), "a1 z3 c6 c5 a2 b4");
+    // Headings, closing and opening.
+    const headings = () => styles.children.filter((c) => c.classes.has("model-filter-folder") && !c.classes.has("model-filter-hidden"));
+    const layout = () => styles.children.filter((c) => !["hidden", "model-filter-hidden", "model-filter-collapsed"].some((n) => c.classes.has(n)))
+        .map((c) => c.name || "[" + c.textContent + "]").join(" ");
+    const heading = (text) => headings().find((h) => h.textContent.indexOf(text) !== -1);
+    const foldersRow = () => styles.closest(".extra-network-pane").querySelector(".model-filter-folders");
+    const rowButton = (text) => foldersRow().querySelectorAll("button").find((b) => b.textContent === text);
+    const stylesChip = (group) => chip(styles, group);
+    check("each folder has a heading with its number of cards", layout(),
+        "[\u25be MIX (2)] a1 z3 [\u25be PONY (2)] c6 c5 [\u25be MIX/OLD (1)] a2 [\u25be ONLY (1)] b4");
+    check("the folders row is the last one above the list",
+        [foldersRow().children[0].textContent, bar(styles).children.slice(-1)[0] === foldersRow()], ["Folders (4):", true]);
+    const written = pendingRecords.length;
+    const sameHeading = heading("PONY");
+    await next(switched);
+    check("a poll that changes nothing leaves the headings alone", [pendingRecords.length, heading("PONY") === sameHeading], [written, true]);
+    heading("PONY").click();
+    check("a click closes a folder at once", layout(),
+        "[\u25be MIX (2)] a1 z3 [\u25b8 PONY (2)] [\u25be MIX/OLD (1)] a2 [\u25be ONLY (1)] b4");
+    check("...which is remembered", JSON.parse(store["model-filter-collapsed"]), {lora_cards: {"d:\nlora\npony": true}});
+    hostSorts();
+    await settle();
+    check("...and survives the host rebuilding the list", heading("PONY").textContent, "\u25b8 PONY (2)");
+    stylesChip("pony").click();
+    await settle();
+    check("headings count what the chips leave, and go when nothing is left", layout(), "[\u25be MIX (1)] a1 [\u25b8 PONY (1)]");
+    let writes = 0;
+    const append = styles.appendChild;
+    styles.appendChild = function (el) { writes++; return append.call(this, el); };
+    stylesChip("__all__").click();
+    await settle();
+    delete styles.appendChild;
+    check("chips do not rewrite a list whose order stays", writes, 0);
+
+    // The host's search box: it hides cards and tells nobody.
+    const search = new FakeElement("input");
+    search.id = "img2img_lora_extra_search";
+    search.value = "";
+    root.appendChild(search);
+    const searchFor = function (text, names) {
+        search.value = text;
+        styles.children.filter((c) => c.name).forEach((c) => c.classList.toggle("hidden", names.indexOf(c.name) === -1));
+        fire(documentListeners, "input", {target: search});
+    };
+    searchFor("c", ["c5"]);
+    check("a search opens folders, so that no result is missed", layout(), "[\u25be PONY (1)] c5");
+    heading("PONY").click();
+    check("...closing one is possible", layout(), "[\u25b8 PONY (1)]");
+    searchFor("c6", ["c6"]);
+    check("...for that search", layout(), "[\u25be PONY (1)] c6");
+    searchFor("", hostOrder);
+    check("...and afterwards all is as before", layout(),
+        "[\u25be MIX (2)] a1 z3 [\u25b8 PONY (2)] [\u25be MIX/OLD (1)] a2 [\u25be ONLY (1)] b4");
+    rowButton("Close all").click();
+    check("Close all", layout(), "[\u25b8 MIX (2)] [\u25b8 PONY (2)] [\u25b8 MIX/OLD (1)] [\u25b8 ONLY (1)]");
+    await sortBy("name");
+    check("another sort: no headings, nothing closed", [layout(), foldersRow()], ["a1 c6 a2 b4 c5 z3", null]);
+    await sortBy("folder");
+    check("...back by folder: as it was", layout(), "[\u25b8 MIX (2)] [\u25b8 PONY (2)] [\u25b8 MIX/OLD (1)] [\u25b8 ONLY (1)]");
+    rowButton("Open all").click();
+    check("Open all", layout(), "[\u25be MIX (2)] a1 z3 [\u25be PONY (2)] c6 c5 [\u25be MIX/OLD (1)] a2 [\u25be ONLY (1)] b4");
+    styles.rect = {left: 0, top: 100, width: 100, height: 500};
+    styles.scrollTop = 900;
+    heading("PONY").rect = {left: 0, top: -300, width: 100, height: 20};
+    heading("PONY").click();
+    check("closing a folder scrolled past its start goes back to it", styles.scrollTop, 500);
+    heading("PONY").rect = {left: 0, top: 200, width: 100, height: 20};
+    heading("PONY").click();
+    check("...and otherwise does not scroll", styles.scrollTop, 500);
+
     await next(kept);
+    check("a changed option leaves the folders row last", bar(styles).children.slice(-1)[0] === foldersRow(), true);
     check("...without Move down simply folder by folder", order(styles), "a1 z3 a2 b4 c5 c6");
     direction.dataset.sortdir = "Descending";
     hostSorts();
@@ -1094,6 +1194,7 @@ async function next(newPayload) {
     opts.model_filter_enabled = false;
     await next(kept);
     check("disabled: the button is gone and the host's default sort active", [sortButtons(), activeSort()], ["default name", "default"]);
+    check("...and the headings", [styles.querySelector(".model-filter-folder"), styles.querySelector(".model-filter-collapsed")], [null, null]);
     opts.model_filter_enabled = true;
     await next(kept);
     await settle();

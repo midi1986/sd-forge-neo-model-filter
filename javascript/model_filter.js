@@ -91,6 +91,16 @@
     const SORT_CLASS = "model-filter-sort-folder";
     const SORT_KEY = "folder";
     const SORT_STORAGE_KEY = "model-filter-sort";
+    // Sorted by folder, every folder gets a heading that opens and closes it.
+    const HEADER_CLASS = "model-filter-folder";
+    const HEADER_CLOSED_CLASS = "model-filter-folder-closed";
+    const COLLAPSED_CLASS = "model-filter-collapsed";
+    const FOLDERS_CLASS = "model-filter-folders";
+    const COLLAPSED_STORAGE_KEY = "model-filter-collapsed";
+    // What "Move down" moves is also labelled: next to a dark or busy
+    // preview, dimming alone is hard to make out. The text is in style.css.
+    const PARTLY_CLASS = "model-filter-fits-partly";
+    const UNFIT_CLASS = "model-filter-fits-not";
     const HOST_SORT_CLASS = "extra-network-control--sort";
     const HOST_ENABLED_CLASS = "extra-network-control--enabled";
     // Panes that hold models. Only these get a bar; only LoRA panes are
@@ -135,6 +145,9 @@
     let legacyHide = false;
     // Panes ("txt2img_lora") sorted by folder, remembered in the browser.
     let folderSorted = {};
+    // Closed folders per kind of pane, like the selections above:
+    // {lora_cards: {folder: true}}, remembered in the browser.
+    let collapsed = {};
     let observer = null;
     const observedContainers = new WeakSet();
     // Containers whose card order was last written by the host (its sort,
@@ -201,14 +214,16 @@
     function clearAll() {
         const app = gradioApp();
         app.querySelectorAll(
-            "div.card." + DIM_CLASS + ", div.card." + RELATED_CLASS + ", div.card." + HIDDEN_CLASS
+            [DIM_CLASS, RELATED_CLASS, HIDDEN_CLASS, COLLAPSED_CLASS, PARTLY_CLASS, UNFIT_CLASS].map(function (name) {
+                return "div.card." + name;
+            }).join(", ")
         ).forEach(function (card) {
-            card.classList.remove(DIM_CLASS);
-            card.classList.remove(RELATED_CLASS);
-            card.classList.remove(HIDDEN_CLASS);
+            [DIM_CLASS, RELATED_CLASS, HIDDEN_CLASS, COLLAPSED_CLASS, PARTLY_CLASS, UNFIT_CLASS].forEach(function (name) {
+                card.classList.remove(name);
+            });
         });
         app.querySelectorAll(
-            "." + BAR_CLASS + ", ." + BADGE_CLASS + ", ." + POPUP_CLASS + ", ." + BULK_CLASS + ", #" + GLOBAL_STATUS_ID
+            "." + BAR_CLASS + ", ." + BADGE_CLASS + ", ." + POPUP_CLASS + ", ." + BULK_CLASS + ", ." + HEADER_CLASS + ", #" + GLOBAL_STATUS_ID
         ).forEach(function (el) {
             el.remove();
         });
@@ -393,7 +408,7 @@
     function arrange(cards, levels, byFolder) {
         const folders = new Map();
         cards.forEach(function (card, index) {
-            const key = byFolder ? String(card.getAttribute("data-sort-folder")).split("\t")[0] : "";
+            const key = byFolder ? folderOf(card) : "";
             if (!folders.has(key)) folders.set(key, [[], [], []]);
             folders.get(key)[levels[index]].push(card);
         });
@@ -406,6 +421,141 @@
             ranked[best].push(...parts[0], ...parts[1], ...parts[2]);
         });
         return [].concat(...ranked);
+    }
+
+    // --- folder headings ----------------------------------------------------
+
+    function folderOf(card) {
+        return String(card.getAttribute("data-sort-folder")).split("\t")[0];
+    }
+
+    // The cards with a heading before each folder. container.modelFilterFolders
+    // maps a folder to its heading and its cards.
+    function withHeadings(container, cards) {
+        const before = container.modelFilterFolders || new Map();
+        const folders = container.modelFilterFolders = new Map();
+        const nodes = [];
+        cards.forEach(function (card) {
+            const key = folderOf(card);
+            if (!folders.has(key)) {
+                const el = before.has(key) ? before.get(key).el : createHeading(container, key);
+                const label = card.getAttribute("data-sort-dir") || key.split("\n").pop();
+                folders.set(key, {el: el, label: label, cards: []});
+                nodes.push(el);
+            }
+            folders.get(key).cards.push(card);
+            nodes.push(card);
+        });
+        return nodes;
+    }
+
+    function createHeading(container, key) {
+        const el = document.createElement("div");
+        el.className = HEADER_CLASS;
+        el.title = "Click to close or open this folder";
+        el.addEventListener("click", function () {
+            const closed = closedFolders(container);
+            if (closed[key]) delete closed[key];
+            else closed[key] = true;
+            foldersChanged();
+            keepInView(container, el);
+        });
+        return el;
+    }
+
+    // The heading of the folder being looked at sticks to the top of the
+    // list. When that folder is closed, its place may be far above: go
+    // there, instead of showing whatever moved up.
+    function keepInView(container, el) {
+        el.style.position = "static";
+        const top = el.getBoundingClientRect().top - container.getBoundingClientRect().top;
+        el.style.position = "";
+        if (top < 0) container.scrollTop += top;
+    }
+
+    // While something is searched for, folders are open, so that no result
+    // is overlooked. Closing one then only counts for that search.
+    function closedFolders(container) {
+        const search = gradioApp().querySelector("#" + String(container.id).replace(/_cards$/, "_extra_search"));
+        const text = search && search.value ? search.value : "";
+        if (!text) {
+            const key = selectionKey(container);
+            return collapsed[key] = collapsed[key] || {};
+        }
+        if (!container.modelFilterSearch || container.modelFilterSearch.text !== text) {
+            container.modelFilterSearch = {text: text, closed: {}};
+        }
+        return container.modelFilterSearch.closed;
+    }
+
+    function foldersChanged() {
+        store(COLLAPSED_STORAGE_KEY, collapsed);
+        updateAllHeadings();
+    }
+
+    function updateAllHeadings() {
+        gradioApp().querySelectorAll(CARD_CONTAINER_SELECTOR).forEach(updateHeadings);
+    }
+
+    // Brings headings up to date with what is shown. Also on every poll:
+    // the host's search hides cards without anything else changing.
+    function updateHeadings(container) {
+        const folders = container.modelFilterFolders;
+        if (!folders) return;
+        const closed = closedFolders(container);
+        folders.forEach(function (folder, key) {
+            const shown = folder.cards.filter(function (card) {
+                return !card.classList.contains(HIDDEN_CLASS) && !card.classList.contains("hidden");
+            }).length;
+            const isClosed = closed[key] === true;
+            const text = (isClosed ? "\u25b8 " : "\u25be ") + folder.label + " (" + shown + ")";
+            if (folder.el.textContent !== text) folder.el.textContent = text;
+            folder.el.classList.toggle(HEADER_CLOSED_CLASS, isClosed);
+            folder.el.classList.toggle(HIDDEN_CLASS, shown === 0);
+            folder.cards.forEach(function (card) {
+                card.classList.toggle(COLLAPSED_CLASS, isClosed);
+            });
+        });
+    }
+
+    function removeHeadings(container) {
+        if (!container.modelFilterFolders) return;
+        container.modelFilterFolders.forEach(function (folder) {
+            folder.el.remove();
+            folder.cards.forEach(function (card) {
+                card.classList.remove(COLLAPSED_CLASS);
+            });
+        });
+        container.modelFilterFolders = null;
+    }
+
+    // "Folders (56): Close all, Open all", the last row above the cards.
+    function updateFoldersRow(container) {
+        const pane = container.closest(".extra-network-pane");
+        const bar = pane ? pane.modelFilterBar : null;
+        if (!bar) return;
+        const count = container.modelFilterFolders ? container.modelFilterFolders.size : 0;
+        if (bar.modelFilterFolderCount === count) return;
+        bar.modelFilterFolderCount = count;
+        const old = bar.querySelector("." + FOLDERS_CLASS);
+        if (old) old.remove();
+        if (!count) return;
+        const row = document.createElement("div");
+        row.className = FOLDERS_CLASS;
+        const label = document.createElement("span");
+        label.textContent = "Folders (" + count + "):";
+        row.appendChild(label);
+        [["Close all", true], ["Open all", false]].forEach(function (entry) {
+            button(row, entry[0], function () {
+                const closed = closedFolders(container);
+                container.modelFilterFolders.forEach(function (folder, key) {
+                    if (entry[1]) closed[key] = true;
+                    else delete closed[key];
+                });
+                foldersChanged();
+            }).className = CHIP_CLASS;
+        });
+        bar.appendChild(row);
     }
 
     // 0 = full match, 1 = same architecture but not a listed sub-family
@@ -1082,6 +1232,11 @@
             folderSorted = {};
         }
         try {
+            collapsed = Object.assign({}, JSON.parse(localStorage.getItem(COLLAPSED_STORAGE_KEY) || "{}"));
+        } catch (err) {
+            collapsed = {};
+        }
+        try {
             const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
             if (stored && typeof stored === "object") {
                 Object.keys(stored).forEach(function (key) {
@@ -1101,6 +1256,27 @@
         store(STORAGE_KEY, selections);
     }
 
+    // The groups a chip stands for: one, or every one of an architecture.
+    function chipMembers(container, group) {
+        if (group.indexOf(CHIP_ARCH) !== 0) return [group];
+        const pane = container.closest(".extra-network-pane");
+        const bar = pane ? pane.modelFilterBar : null;
+        return (bar && bar.modelFilterMembers && bar.modelFilterMembers[group.slice(CHIP_ARCH.length)]) || [];
+    }
+
+    // Right click: this one and no other.
+    function onChipOnly(container, group) {
+        const selection = selectionFor(container);
+        selection.groups = {};
+        if (group !== CHIP_ALL) {
+            chipMembers(container, group).forEach(function (member) {
+                selection.groups[member] = true;
+            });
+        }
+        saveSelections();
+        safeApply();
+    }
+
     function onChipClick(container, group) {
         const selection = selectionFor(container);
         if (group === CHIP_ALL) {
@@ -1108,9 +1284,7 @@
         } else if (group.indexOf(CHIP_ARCH) === 0) {
             // Whole architecture: select every one of its groups, or, if
             // they all already are, take them out again.
-            const pane = container.closest(".extra-network-pane");
-            const bar = pane ? pane.modelFilterBar : null;
-            const list = (bar && bar.modelFilterMembers && bar.modelFilterMembers[group.slice(CHIP_ARCH.length)]) || [];
+            const list = chipMembers(container, group);
             const all = list.length > 0 && list.every(function (member) {
                 return Boolean(selection.groups[member]);
             });
@@ -1187,7 +1361,7 @@
                 if (options.mode !== entry[0]) setOption("mode", entry[0]);
             });
         });
-        bar.appendChild(row);
+        bar.insertBefore(row, bar.querySelector("." + FOLDERS_CLASS));
     }
 
     // What is happening in the background, in words, or "" when nothing is.
@@ -1328,9 +1502,12 @@
         if (bar.modelFilterSignature === signature) return;
         bar.modelFilterSignature = signature;
 
-        const row = bar.querySelector("." + OPTIONS_CLASS);
+        const rows = Array.from(bar.children).filter(function (el) {
+            return el.classList.contains(OPTIONS_CLASS) || el.classList.contains(FOLDERS_CLASS);
+        });
+        const row = rows[0] || null;
         Array.from(bar.children).forEach(function (el) {
-            if (el !== row) el.remove();
+            if (rows.indexOf(el) === -1) el.remove();
         });
 
         function addChip(group, text, count, active, title) {
@@ -1345,6 +1522,11 @@
                 event.stopPropagation();
                 onChipClick(container, group);
             });
+            chip.addEventListener("contextmenu", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                onChipOnly(container, group);
+            });
             bar.insertBefore(chip, row);
         }
 
@@ -1358,14 +1540,14 @@
                     return Boolean(selection.groups[group]);
                 });
                 addChip(CHIP_ARCH + arch, "all " + arch, sum, all,
-                    "Every " + arch + " model, whatever its sub-family");
+                    "Every " + arch + " model, whatever its sub-family (right-click for only these)");
                 bar.modelFilterMembers = bar.modelFilterMembers || {};
                 bar.modelFilterMembers[arch] = members[arch];
             });
             groups.forEach(function (group) {
                 addChip(group, groupText(group), counts[group], Boolean(selection.groups[group]),
-                    group === UNKNOWN_ARCH ? "Models whose architecture could not be detected"
-                        : "Show only " + group + " models (click several to combine)");
+                    group === UNKNOWN_ARCH ? "Models whose architecture could not be detected (right-click for only these)"
+                        : "Show only " + group + " models (click several to combine, right-click for only this one)");
             });
         }
 
@@ -1421,6 +1603,7 @@
                 && container.modelFilterKey === passKey(selection)) {
                 updateBar(container, ...container.modelFilterBarArgs);
                 ensureBulkBar(container);
+                updateHeadings(container);
                 return;
             }
 
@@ -1462,6 +1645,8 @@
                 const level = dimming ? cardLevel(card) : 0;
                 card.classList.toggle(DIM_CLASS, options.dim === true && level === 2);
                 card.classList.toggle(RELATED_CLASS, options.dim === true && level === 1);
+                card.classList.toggle(UNFIT_CLASS, options.last === true && level === 2);
+                card.classList.toggle(PARTLY_CLASS, options.last === true && level === 1);
                 ensureBadge(card, group);
                 if (level === 0) matchingCount++;
                 // A type the user selected is shown even if it does not fit:
@@ -1475,24 +1660,36 @@
             updateBar(container, ...container.modelFilterBarArgs);
             ensureBulkBar(container);
             container.modelFilterKey = passKey(selection);
-            container.modelFilterCount = container.children.length;
 
-            const desired = arrange(ordered, levels, sort.split(" ")[0] === SORT_KEY);
+            const byFolder = sort.split(" ")[0] === SORT_KEY;
+            const desired = arrange(ordered, levels, byFolder);
             container.modelFilterLastOrder = desired;
-            let alreadyOrdered = true;
-            for (let i = 0; i < desired.length; i++) {
-                if (desired[i] !== cards[i]) {
-                    alreadyOrdered = false;
-                    break;
-                }
-            }
-            if (alreadyOrdered) return;
+            let nodes = desired;
+            if (byFolder) nodes = withHeadings(container, desired);
+            else removeHeadings(container);
+            updateHeadings(container);
+            updateFoldersRow(container);
 
-            const frag = document.createDocumentFragment();
-            desired.forEach(function (card) {
-                frag.appendChild(card);
+            // Only what is out of place is a reason to write: this also runs
+            // when nothing but the chips changed.
+            const wanted = new Set(nodes);
+            container.querySelectorAll("." + HEADER_CLASS).forEach(function (el) {
+                if (!wanted.has(el)) el.remove();
             });
-            container.appendChild(frag);
+            const present = Array.from(container.children).filter(function (el) {
+                return wanted.has(el);
+            });
+            const alreadyOrdered = present.length === nodes.length && nodes.every(function (el, index) {
+                return el === present[index];
+            });
+            if (!alreadyOrdered) {
+                const frag = document.createDocumentFragment();
+                nodes.forEach(function (el) {
+                    frag.appendChild(el);
+                });
+                container.appendChild(frag);
+            }
+            container.modelFilterCount = container.children.length;
         });
 
         updateGlobalStatus();
@@ -1653,6 +1850,10 @@
                 document.addEventListener("scroll", followPopup, {capture: true, passive: true});
                 document.addEventListener("visibilitychange", onVisibilityChange);
                 window.addEventListener("resize", followPopup);
+                // After the host's own handler on the search box itself.
+                document.addEventListener("input", function (event) {
+                    if (event.target && /_extra_search$/.test(String(event.target.id || ""))) updateAllHeadings();
+                });
                 document.addEventListener("keydown", function (event) {
                     if (event.key === "Escape") closePopup();
                 });

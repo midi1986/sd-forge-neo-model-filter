@@ -72,6 +72,19 @@ def folder_sort_key(filename: str) -> str:
     return "\n".join(map(natural, folders)) + "\t" + natural(stem) + "\t" + extension.lower()
 
 
+def folder_label(filename: str, roots) -> str:
+    """The heading of a folder in the list: its path below the model
+    folder it is in ("Chars/Old"), or that model folder's own name."""
+    folder = os.path.dirname(os.path.abspath(filename))
+    for root in roots:
+        root = os.path.abspath(root)
+        if os.path.normcase(folder) == os.path.normcase(root):
+            return os.path.basename(root)
+        if os.path.normcase(folder).startswith(os.path.normcase(root).rstrip(os.sep) + os.sep):
+            return os.path.relpath(folder, root).replace(os.sep, "/")
+    return os.path.basename(folder)
+
+
 def _wrap_create_item(page, arch_for, logger, subarch_for=None, source_for=None) -> bool:
     """Wrap ``page.create_item`` so returned items carry their arch and,
     when ``subarch_for`` is given and answers non-empty, their sub-family
@@ -99,12 +112,18 @@ def _wrap_create_item(page, arch_for, logger, subarch_for=None, source_for=None)
             if "arch" in (item.get("sort_keys") or {}):
                 return item
             item.setdefault("sort_keys", {})["arch"] = arch_for(item["filename"])
-            item["sort_keys"]["folder"] = folder_sort_key(item["filename"])
         except Exception:
             logger.warning(
                 "model-filter: arch injection failed; leaving item untouched",
                 exc_info=True,
             )
+        try:
+            keys = item.setdefault("sort_keys", {})
+            keys["folder"] = folder_sort_key(item["filename"])
+            roots = getattr(page, "allowed_directories_for_previews", list)()
+            keys["dir"] = folder_label(item["filename"], [str(r) for r in roots if r])
+        except Exception:
+            logger.warning("model-filter: folder lookup failed", exc_info=True)
         # A separate guard from the arch tag above, on purpose: the
         # sub-family is an optional refinement, and a failure here must
         # not take the architecture tag down with it.

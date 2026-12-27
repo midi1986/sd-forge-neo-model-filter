@@ -67,7 +67,8 @@ Both tabs show what was detected and let you filter by it:
   over everything else and is remembered.
 - **Filter chips above the cards** — one chip per group present in the
   tab, with its count. Click a chip to show only that group; click more
-  to combine them; click **All** to clear. **all xl** selects every
+  to combine them; **right-click** one to show only that one; click
+  **All** to clear. **all xl** selects every
   SDXL-family group at once. The
   chips work together with the tab's own search box, and the selection is
   remembered in the browser, shared between txt2img and img2img.
@@ -79,12 +80,20 @@ Both tabs show what was detected and let you filter by it:
   ones that contain something that fits come first, and what does not fit
   comes last within its folder. The browser remembers the choice, for each
   tab.
+- **Folder headings** — when sorted by folder, every folder has a heading
+  with the number of models shown. Click it to close or open the folder, or
+  use **Close all** / **Open all** above the list. Closed folders are
+  remembered. While you search, folders are open, so that no result is
+  overlooked.
 - **LoRAs that don't fit** — the switches below the chips in the LoRA tab
   say what happens to LoRAs that do not fit the selected checkpoint, and
   how many there are: **Dim**, **Move down** (after the others) and
   **Hide**, in any combination. A type you select with a chip is always
   shown, even if it does not fit. **Strict / Mixed / Family** next to them
   sets [how closely sub-families must match](#matching-modes-and-the-compatibility-table).
+  What **Move down** moves is also labelled on its card: **partly fits**
+  (same architecture, other sub-family) or **doesn't fit** (other
+  architecture).
   The switches take effect at once and are saved with the WebUI's settings.
 - **Status box** — a small **Model Filter** box at the end of the row
   with the checkpoint dropdown, at the top of the page. It is always
@@ -261,7 +270,8 @@ they can be restored.
 
 **To delete many LoRAs at once**, select a type above the LoRA list, for
 example *flux*. **Delete all LoRAs shown…** then appears below the list. It
-takes exactly the cards you can see, so the search box narrows it further.
+takes exactly the cards you can see, so the search box narrows it further,
+and the models in closed folders are left alone.
 It lists every file with the total size and asks first; while it runs you
 can stop it.
 

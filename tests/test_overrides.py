@@ -161,7 +161,26 @@ class Routes(Base):
         self.assertTrue(result["found"])
         self.assertEqual((result["arch"], result["subarch"], result["source"]), ("xl", "pony", "civitai"))
         self.assertEqual(result["details"], {"model_name": "Thing"})
-        self.assertEqual(result["choices"], [list(c) for c in subfamily.choices()])
+        self.assertEqual([tuple(c[:2]) for c in result["choices"]], subfamily.choices())
+        self.assertIn(["krea", "", "Krea 2"], result["choices"])
+
+    def test_an_architecture_without_sub_families(self):
+        self.state.set_archs({A: "unknown"})
+        result = self.override({"path": A, "arch": "krea", "sub": ""})
+        self.assertEqual((result["ok"], result["arch"], result["subarch"], result["source"]), (True, "krea", "", "manual"))
+        self.assertEqual(self.saved, [{os.path.abspath(A): ("krea", "")}])
+        self.state.set_overrides(self.saved[0])
+        self.assertEqual(self.state.arch_for(A), "krea")
+
+    def test_changes_are_reported_until_a_restart(self):
+        self.state.set_overrides({B: ("xl", "pony")})  # the saved ones are on the host's cards already
+        self.assertEqual(self.state.snapshot()["manual"], {})
+        self.override({"path": A, "arch": "krea", "sub": ""})
+        self.assertEqual(self.state.snapshot()["manual"], {os.path.abspath(A): ["krea", "", "manual"]})
+        self.override({"path": A, "arch": "", "sub": ""})
+        self.assertEqual(self.state.snapshot()["manual"], {os.path.abspath(A): ["xl", "", ""]})
+        self.state.clear_override(B)  # a saved one
+        self.assertEqual(set(self.state.snapshot()["manual"]), {os.path.abspath(A), os.path.abspath(B)})
 
     def test_info_for_an_unknown_path(self):
         self.assertEqual(self.info(path="/nope.safetensors"), {"found": False})

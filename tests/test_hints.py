@@ -7,7 +7,7 @@ import struct
 import tempfile
 import unittest
 
-from lib_model_filter import detect, scan, subfamily
+from lib_model_filter import detect, evidence, scan, subfamily
 
 
 class NameHints(unittest.TestCase):
@@ -54,16 +54,24 @@ class NameHints(unittest.TestCase):
 
 
 class Choices(unittest.TestCase):
-    def test_choices_are_the_mapping_targets(self):
+    def test_sub_families_come_first(self):
         self.assertEqual(
-            subfamily.choices(),
+            subfamily.choices()[:6],
             [("xl", "pony"), ("xl", "illustrious"), ("xl", "noobai"), ("xl", "sdxl"), ("sd", "sd15"), ("flux", "flux1")],
         )
+
+    def test_every_architecture_can_be_chosen(self):
+        self.assertEqual({arch for arch, _ in subfamily.choices()}, set(detect.ARCHS))
+        self.assertIn(("krea", ""), subfamily.choices())
+        self.assertEqual(set(evidence.ARCH_NAMES), set(detect.ARCHS))
 
     def test_is_choice(self):
         self.assertTrue(subfamily.is_choice("xl", "pony"))
         self.assertFalse(subfamily.is_choice("flux", "pony"))
         self.assertFalse(subfamily.is_choice("xl", ""))
+        self.assertTrue(subfamily.is_choice("krea", ""))
+        self.assertFalse(subfamily.is_choice("krea", "pony"))
+        self.assertFalse(subfamily.is_choice("unknown", ""))
 
 
 XL_LORA_KEYS = {"lora_unet_input_blocks_4_1_transformer_blocks_1_attn2_to_k.lora_down.weight": {"dtype": "F16", "shape": [8, 2048], "data_offsets": [0, 8]}}

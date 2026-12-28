@@ -63,7 +63,8 @@ Both tabs show what was detected and let you filter by it:
   training info, or your manual choice. The popup moves with its card
   when you scroll, and closes when the card goes out of view or you
   switch tabs. Under **Set by hand** you can assign the
-  sub-family yourself, or go back to **Automatic**. A manual choice wins
+  model type yourself (a sub-family, or an architecture such as `krea` or
+  `anima` that has none), or go back to **Automatic**. A manual choice wins
   over everything else and is remembered.
 - **Filter chips above the cards** — one chip per group present in the
   tab, with its count. Click a chip to show only that group; click more

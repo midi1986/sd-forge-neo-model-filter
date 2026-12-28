@@ -32,6 +32,9 @@ class FilterState:
         self._read_options: Callable[[], dict] | None = None
         self._write_options: Callable[[str, object], bool] | None = None
         self._override_saver: Callable[[dict], None] | None = None
+        # Models set by hand, or set back, since the server started. The host
+        # hands out the cards it built at the start on every page load.
+        self._changed_by_hand: frozenset[str] = frozenset()
         self._filter_config_provider: Callable[[], tuple] | None = None
         self._current_path_provider: Callable[[], str | None] | None = None
         self._preset_arch_provider: Callable[[], str | None] | None = None
@@ -206,12 +209,14 @@ class FilterState:
         updated = dict(self.overrides)
         updated[os.path.abspath(path)] = (arch, sub)
         self.overrides = updated
+        self._changed_by_hand |= {os.path.abspath(path)}
         return True
 
     def clear_override(self, path: str) -> None:
         updated = dict(self.overrides)
         updated.pop(os.path.abspath(path), None)
         self.overrides = updated
+        self._changed_by_hand |= {os.path.abspath(path)}
 
     def overrides_snapshot(self) -> dict[str, tuple[str, str]]:
         return dict(self.overrides)
@@ -480,6 +485,7 @@ class FilterState:
             "options": self.options(),
             "deleted": sorted(p for p in self._deleted if not os.path.exists(p)),
             "preset_arch": self._preset_arch(),
+            "manual": {path: list(self._resolved(path)) for path in sorted(self._changed_by_hand)},
         }
 
 
@@ -517,7 +523,7 @@ def register_routes(app, target: "FilterState | None" = None) -> None:
             result["delete"] = current._deleter.plan(known) if current._deleter is not None else None
         except Exception:
             result["delete"] = None
-        result["choices"] = [list(choice) for choice in subfamily.choices()]
+        result["choices"] = [[arch, sub, evidence.arch_name(arch)] for arch, sub in subfamily.choices()]
         return result
 
     @app.post("/sd-forge-model-filter/options")

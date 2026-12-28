@@ -55,8 +55,8 @@
     const CHIP_ALL = "__all__";
     // Prefix of the chips that stand for a whole architecture.
     const CHIP_ARCH = "arch:";
-    // Architectures that have sub-families (the architectures in
-    // subfamily.choices() on the server). A card of one of these without
+    // Architectures that have sub-families (subfamily.SPLIT_ARCHS on the
+    // server). A card of one of these without
     // a sub-family is labelled "xl ?" rather than "xl", so it does not
     // read as a sub-family of its own next to "sdxl" -- likewise "flux ?"
     // next to "flux1". An architecture with no sub-families at all
@@ -714,6 +714,8 @@
             info.subarch ? info.arch + " / " + info.subarch : arch);
         if (info.subarch && SOURCE_TEXT[info.source]) {
             line(popup, "model-filter-popup-row", "Sub-family " + SOURCE_TEXT[info.source] + ".");
+        } else if (info.source === "manual") {
+            line(popup, "model-filter-popup-row", "Model type set by you.");
         } else if (!info.subarch && SPLIT_ARCHS.indexOf(info.arch) !== -1) {
             line(popup, "model-filter-popup-row", evidence.no_subfamily || "Sub-family not known.");
         }
@@ -775,11 +777,11 @@
         popup.appendChild(choices);
         const current = info.override ? info.override.join("/") : "";
         (info.choices || []).forEach(function (choice) {
-            const el = button(choices, choice[1], function () {
+            const el = button(choices, choice[1] || choice[0], function () {
                 sendOverride(card, choice[0], choice[1]);
             });
             el.dataset.choice = choice[0] + "/" + choice[1];
-            el.title = choice[0] + " / " + choice[1];
+            el.title = (choice[2] || choice[0]) + (choice[1] ? " / " + choice[1] : "");
             if (current === choice[0] + "/" + choice[1]) el.className = CHIP_ACTIVE_CLASS;
         });
         const auto = button(choices, "Automatic", function () {
@@ -1164,9 +1166,27 @@
             });
     }
 
-    // The server remembers the choice; the card on screen is updated in
-    // place, so there is no need to rebuild the whole pane for one model.
-    // A later rebuild renders the same values from the server.
+    // Choices made by hand since the server started. Neither the cards on
+    // screen nor those the host hands out on a page load have them: it
+    // builds its cards once and keeps them until the next refresh.
+    function applyManual(cards) {
+        const manual = (lastPayload && lastPayload.manual) || {};
+        const byPath = new Map(Object.keys(manual).map(function (path) {
+            return [pathKey(path), manual[path]];
+        }));
+        if (!byPath.size) return;
+        cards.forEach(function (card) {
+            const value = byPath.get(pathKey(card.getAttribute("data-sort-path")));
+            if (!value) return;
+            ["arch", "subarch", "subsrc"].forEach(function (key, index) {
+                if (value[index]) card.setAttribute("data-sort-" + key, value[index]);
+                else card.removeAttribute("data-sort-" + key);
+            });
+        });
+    }
+
+    // The server remembers the choice; the card is updated in place, in
+    // both tabs, so there is no need to rebuild a whole pane for one model.
     function sendOverride(card, arch, sub) {
         fetch(OVERRIDE_ENDPOINT, {
             method: "POST",
@@ -1178,15 +1198,15 @@
             })
             .then(function (result) {
                 if (!result || !result.ok) return;
-                card.setAttribute("data-sort-arch", result.arch);
-                // An attribute change is invisible to the observer.
-                const container = card.closest(CARD_CONTAINER_SELECTOR);
-                if (container) container.modelFilterKey = null;
-                ["subarch", "subsrc"].forEach(function (key) {
-                    const value = key === "subarch" ? result.subarch : result.source;
-                    if (value) card.setAttribute("data-sort-" + key, value);
-                    else card.removeAttribute("data-sort-" + key);
+                // As the next poll will report it. One that was asked before
+                // this does not know it yet and is ignored.
+                optionsVersion++;
+                const manual = Object.assign({}, lastPayload && lastPayload.manual);
+                Object.keys(manual).forEach(function (path) {
+                    if (pathKey(path) === pathKey(card.getAttribute("data-sort-path"))) delete manual[path];
                 });
+                manual[card.getAttribute("data-sort-path")] = [result.arch, result.subarch, result.source];
+                lastPayload = Object.assign({}, lastPayload, {manual: manual});
                 closePopup();
                 safeApply();
             })
@@ -1568,7 +1588,7 @@
     // outside the observed nodes (inside a card, and on the pane), and
     // only when their content changes.
     function passKey(selection) {
-        return JSON.stringify([currentArch, currentMatches, selection, options]);
+        return JSON.stringify([currentArch, currentMatches, selection, options, lastPayload && lastPayload.manual]);
     }
 
     function apply() {
@@ -1599,6 +1619,7 @@
             }
 
             const cards = Array.prototype.slice.call(container.querySelectorAll("div.card"));
+            applyManual(cards);
             const dimming = Boolean(currentArch) && LORA_PANE_RE.test(String(container.id || ""));
 
             // First pass: what is in this pane.

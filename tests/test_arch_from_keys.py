@@ -61,6 +61,22 @@ class TestArchFromKeys(unittest.TestCase):
         h = header_from(["txtfusion.projector.weight"])
         self.assertEqual(detect.arch_from_keys(h), "krea")
 
+    def test_krea2_lora_without_the_text_part(self):
+        # Every name on its own, in each spelling the host accepts.
+        for key in ("diffusion_model.blocks.0.attn.wq.lora_A.weight", "diffusion_model.blocks.0.attn.wk.lora_A.weight",
+                    "diffusion_model.blocks.0.attn.wv.lora_A.weight", "lora_unet_blocks_0_attn_wq.lora_down.weight",
+                    "lora_unet_blocks_0_attn_wk.lora_down.weight", "lora_unet_blocks_0_attn_wv.lora_down.weight",
+                    "lora_unet_txtfusion_projector.lora_down.weight",
+                    "transformer.transformer_blocks.0.attn.to_gate.lora_A.weight",
+                    "lycoris_transformer_blocks_0_attn_to_gate.lora_down.weight",
+                    "transformer.text_fusion.projector.lora_A.weight"):
+            self.assertEqual(detect.arch_from_keys(header_from([key])), "krea", key)
+
+    def test_names_that_only_look_like_krea2(self):
+        for key in ("transformer_blocks.0.attn.to_gate_logits.weight", "layers.0.attention.wq.weight",
+                    "transformer.transformer_blocks.0.attn.to_q.lora_A.weight"):
+            self.assertIsNone(detect.arch_from_keys(header_from([key])), key)
+
     def test_lumina_cap_embedder(self):
         h = header_from(["model.diffusion_model.cap_embedder.0.weight"])
         self.assertEqual(detect.arch_from_keys(h), "lumina")

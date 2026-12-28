@@ -132,7 +132,7 @@ class TestFilterState(unittest.TestCase):
         self.assertEqual(
             sorted(self.state.snapshot()),
             ["arch", "can_delete", "civitai_complete", "civitai_done", "civitai_revision", "civitai_status",
-             "civitai_total", "deleted", "matches", "mode", "notice", "options", "preset_arch", "scan_complete", "subarch"],
+             "civitai_total", "deleted", "manual", "matches", "mode", "notice", "options", "preset_arch", "scan_complete", "subarch"],
         )
 
     def test_preset_architecture_comes_from_its_provider(self):

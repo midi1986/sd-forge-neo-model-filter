@@ -122,14 +122,19 @@ def matching_subfamilies(checkpoint_sub: str, mode: str, compat: dict) -> list[s
     return sorted(set(listed or ()) | {checkpoint_sub})
 
 
+# The architectures that are split into sub-families.
+SPLIT_ARCHS: frozenset[str] = frozenset(target[0] for _, target in _BASE_MODEL_PREFIXES if target is not None)
+
+
 def choices() -> list[tuple[str, str]]:
-    """Every ``(arch, subfamily)`` a model can be assigned by hand, in
-    table order."""
+    """Every ``(arch, subfamily)`` a model can be assigned by hand: the
+    sub-families in table order, then each architecture that has none, with
+    ``""`` for its sub-family."""
     seen: list[tuple[str, str]] = []
     for _, target in _BASE_MODEL_PREFIXES:
         if target is not None and target not in seen:
             seen.append(target)
-    return seen
+    return seen + [(arch, "") for arch in detect.ARCHS if arch not in SPLIT_ARCHS]
 
 
 def is_choice(arch, sub) -> bool:

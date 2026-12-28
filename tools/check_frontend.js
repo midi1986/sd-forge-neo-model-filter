@@ -611,6 +611,43 @@ async function next(newPayload) {
         [JSON.parse(requests[requests.length - 1].options.body).arch, badge("d_illu"), look("d_illu")],
         ["", "~illustrious", "related"]);
 
+    // An architecture without sub-families, for a file nothing recognised.
+    const pick = async function (choice, reply) {
+        overrideReply = reply;
+        find("h_unknown").querySelector(".model-filter-badge").click();
+        await settle();
+        const option = popupEl().querySelectorAll("button").find((b) => b.dataset.choice === choice);
+        const seen = [option.textContent, option.title, popupEl().allText.indexOf("Model type set by you.") !== -1];
+        option.click();
+        await settle();
+        return seen;
+    };
+    const known = infoReply;
+    infoReply = {found: true, arch: "unknown", subarch: "", source: "", override: null, choices: [["xl", "pony", "SDXL"], ["krea", "", "Krea 2"]]};
+    check("an architecture without sub-families is offered by its name",
+        await pick("krea/", {ok: true, arch: "krea", subarch: "", source: "manual"}), ["krea", "Krea 2", false]);
+    check("...posted without a sub-family, and shown on the card",
+        [JSON.parse(requests[requests.length - 1].options.body), badge("h_unknown"), look("h_unknown")],
+        [{path: "d:\\models\\h_unknown.safetensors", arch: "krea", sub: ""}, "krea", "dim"]);
+    infoReply = Object.assign({}, infoReply, {arch: "krea", source: "manual", override: ["krea", ""]});
+    check("...and the popup says who set it",
+        await pick("auto", {ok: true, arch: "unknown", subarch: "", source: ""}), ["Automatic", "Use what was detected", true]);
+    check("...until it is taken back", [badge("h_unknown"), look("h_unknown")], ["?", ""]);
+    // A page load brings the cards the host built at its start; the other
+    // tab has never heard of the change.
+    const byHand = Object.assign({}, pony, {manual: {"D:/Models/H_Unknown.safetensors": ["krea", "", "manual"]}});
+    await next(Object.assign({}, pony, {manual: {"D:/Models/H_Unknown.safetensors": ["xl", "pony", "manual"]}}));
+    check("a sub-family chosen earlier is applied to a card that does not have it", badge("h_unknown"), "pony");
+    await next(byHand);
+    check("a choice made earlier is applied to cards that do not have it", [badge("h_unknown"), look("h_unknown")], ["krea", "dim"]);
+    find("h_unknown").setAttribute("data-sort-arch", "unknown");
+    hostSort(lora, order(lora).split(" "));
+    await settle();
+    check("...and to those the host brings back", badge("h_unknown"), "krea");
+    await next(Object.assign({}, pony, {manual: {"D:/Models/H_Unknown.safetensors": ["unknown", "", ""]}}));
+    check("...as is taking it back", [badge("h_unknown"), look("h_unknown")], ["?", ""]);
+    infoReply = known;
+
     overrideReply = {ok: false, error: "not a valid choice"};
     find("d_illu").querySelector(".model-filter-badge").click();
     await settle();

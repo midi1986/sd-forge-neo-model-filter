@@ -26,6 +26,9 @@ ARCH_NAMES: dict[str, str] = {
     "anima": "Anima",
     "lumina": "Lumina",
     "wan": "Wan",
+    "zit": "Z-Image",
+    "ernie": "ERNIE-Image",
+    "pid": "PiD",
     "moss": "MOSS-Image",
 }
 
@@ -149,7 +152,7 @@ def contradictions(known: dict, preset) -> list[str]:
 def why_no_subfamily(known: dict) -> str | None:
     """Why the badge says ``xl ?``; None when it does not."""
     arch = known.get("arch")
-    if known.get("subarch") or arch not in {choice[0] for choice in subfamily.choices()}:
+    if known.get("subarch") or arch not in subfamily.SPLIT_ARCHS:
         return None
     base_model = known.get("base_model")
     if base_model:

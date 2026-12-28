@@ -129,6 +129,22 @@ _KEY_MARKERS: tuple[tuple[str, str], ...] = (
     # can answer "krea" directly for it with no family-refinement fallback
     # needed.
     ("txtfusion.", "krea"),
+    # A LoRA need not touch that text part at all, so its other names count
+    # too. Taken from the host (backend/nn/krea.py, and krea2_to_diffusers in
+    # modules_forge/packages/comfy/utils.py for the diffusers spelling), "_"
+    # being how LyCORIS and kohya join the same names. No other model there
+    # uses them. The separator after "to_gate" is on purpose: LTX has
+    # "to_gate_logits".
+    ("txtfusion_", "krea"),
+    ("text_fusion", "krea"),
+    ("attn.wq", "krea"),
+    ("attn_wq", "krea"),
+    ("attn.wk", "krea"),
+    ("attn_wk", "krea"),
+    ("attn.wv", "krea"),
+    ("attn_wv", "krea"),
+    ("attn.to_gate.", "krea"),
+    ("attn_to_gate.", "krea"),
     ("cap_embedder", "lumina"),
     # Qwen-Image 2.1 and MOSS-Image: tensor names the host's own detector
     # keys on (huggingface_guess/detection.py, the "Qwen Image 2.1" and

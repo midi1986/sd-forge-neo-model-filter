@@ -1453,8 +1453,9 @@
         bar.insertBefore(row, bar.firstChild);
     }
 
-    // What is happening in the background, in words, or "" when nothing is.
-    function statusText() {
+    // What is running in the background, or was left unfinished, in words;
+    // "" when there is neither.
+    function workText() {
         const payload = lastPayload;
         if (!payload) return "";
         if (payload.scan_complete === false) return "Scanning models…";
@@ -1466,32 +1467,25 @@
         if (payload.civitai_status === "stopped" && total > 0 && done < total) {
             return "Civitai lookup stopped at " + done + " / " + total;
         }
-        // Nothing running: show the last result message, if any (e.g.
-        // "Presets written: ...").
-        if (typeof payload.notice === "string") return payload.notice;
         return "";
     }
 
-    // A small box at the end of the row with the checkpoint dropdown, in
-    // the same label-above-value shape as its neighbours, and always
-    // there: it says what is running, and when nothing is, that the
-    // lookup is complete (or off). A progress line that only exists while
-    // something runs cannot be found by someone looking for it afterwards.
-    function globalStatusText() {
-        const running = statusText();
-        if (running) return running;
-        const payload = lastPayload;
-        if (!payload) return "";
-        if (payload.civitai_status === "done") return "Civitai lookup complete";
-        if (payload.civitai_status === "off") return "Civitai lookup off";
-        return "Ready";
+    // The line above the cards: with nothing running, the last result
+    // message, if any (e.g. "Presets written: ...").
+    function statusText() {
+        const notice = lastPayload ? lastPayload.notice : "";
+        return workText() || (typeof notice === "string" ? notice : "");
     }
+
+    // A small box at the end of the row with the checkpoint dropdown, in
+    // the same label-above-value shape as its neighbours. Only there while
+    // something runs or was left unfinished: that row is crowded enough
+    // without a box saying that all is well.
 
     // How far the lookup is, 0-100, for the thin bar under the text.
     function lookupPercent() {
         const payload = lastPayload;
         if (!payload) return 0;
-        if (payload.civitai_status === "done") return 100;
         const done = Number(payload.civitai_done) || 0;
         const total = Number(payload.civitai_total) || 0;
         if ((payload.civitai_status === "running" || payload.civitai_status === "stopped") && total > 0) {
@@ -1506,7 +1500,13 @@
         const host = gradioApp().querySelector("#quicksettings .quicksettings_row")
             || gradioApp().querySelector("#quicksettings");
         if (!host) return;
+        const text = workText();
         let el = host.modelFilterStatus;
+        if (!text) {
+            if (el) el.remove();
+            host.modelFilterStatus = null;
+            return;
+        }
         if (!el || el.parentNode !== host) {
             el = document.createElement("div");
             el.id = GLOBAL_STATUS_ID;
@@ -1529,7 +1529,6 @@
             el.modelFilterValue = value;
             el.modelFilterFill = fill;
         }
-        const text = globalStatusText();
         if (el.modelFilterValue.textContent !== text) el.modelFilterValue.textContent = text;
         const width = lookupPercent() + "%";
         if (el.modelFilterFill.style.width !== width) el.modelFilterFill.style.width = width;

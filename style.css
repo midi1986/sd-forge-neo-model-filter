@@ -188,8 +188,7 @@
     display: none;
 }
 
-/* Next to the checkpoint dropdown: the same progress text, visible from
-   any tab. */
+/* Next to the checkpoint dropdown: what is running, visible from any tab. */
 #model-filter-global-status {
     display: flex;
     flex-direction: column;

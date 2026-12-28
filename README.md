@@ -101,13 +101,12 @@ Both tabs show what was detected and let you filter by it:
   architecture).
   The switches take effect at once and are saved with the WebUI's settings.
 - **Status box** — a small **Model Filter** box at the end of the row
-  with the checkpoint dropdown, at the top of the page. It is always
-  there: `Scanning models…` during the architecture scan,
+  with the checkpoint dropdown, at the top of the page. It is only
+  there while something is running or was left unfinished:
+  `Scanning models…` during the architecture scan,
   `Civitai lookup: 320 / 1609 (19%)` with a progress bar during the
-  lookup, `Civitai lookup complete` when it has finished,
-  `Civitai lookup stopped at 400 / 1609` if it ended early, and
-  `Civitai lookup off` when the setting is off. While something is
-  running, the same text also appears at the right of the filter chips.
+  lookup, and `Civitai lookup stopped at 400 / 1609` if it ended early.
+  The same text also appears at the right of the filter chips.
 
 Checkpoint cards are badged and filterable but never dimmed or
 reordered: "compatible with the selected checkpoint" has no meaning for

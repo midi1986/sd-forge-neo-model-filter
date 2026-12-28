@@ -424,9 +424,9 @@ async function next(newPayload) {
     const running = Object.assign({}, pony, {civitai_status: "running", civitai_done: 1, civitai_total: 4});
     await next(running);
     check("...but still updates the progress line", [status(lora), attributeReads], ["Civitai lookup: 1 / 4 (25%)", 0]);
+    const globalBox = () => quicksettings.querySelector("#model-filter-global-status");
+    check("the status box sits in the row with the dropdowns", globalBox().parentNode === quickRows[0], true);
     await next(pony);
-    check("the status box sits in the row with the dropdowns",
-        quicksettings.querySelector("#model-filter-global-status").parentNode === quickRows[0], true);
 
     chip(lora, "pony").click();
     await settle();
@@ -975,19 +975,20 @@ async function next(newPayload) {
     check("...on the checkpoint pane too", status(checkpoints), "Civitai lookup: 320 / 1609 (19%)");
     const globalValue = function () { return quicksettings.querySelector(".model-filter-global-value").textContent; };
     const globalFill = function () { return quicksettings.querySelector(".model-filter-global-fill").style.width; };
-    check("...and in the always-visible box next to the checkpoint dropdown",
+    check("...and in the box next to the checkpoint dropdown",
         [quicksettings.querySelector(".model-filter-global-label").textContent, globalValue(), globalFill()],
         ["Model Filter", "Civitai lookup: 320 / 1609 (19%)", "19%"]);
     await next(Object.assign({}, pony, {scan_complete: false}));
     check("the box says when models are being scanned", globalValue(), "Scanning models\u2026");
+    check("...without a bar that is full from the last lookup", globalFill(), "0%");
     await next(pony);
-    check("the box stays, and says so, when the lookup is complete", [globalValue(), globalFill()], ["Civitai lookup complete", "100%"]);
-    await next(Object.assign({}, pony, {civitai_status: "off"}));
-    check("...and when the lookup is switched off", [globalValue(), globalFill()], ["Civitai lookup off", "0%"]);
-    await next(Object.assign({}, pony, {civitai_status: "idle"}));
-    check("...and when nothing has run yet", globalValue(), "Ready");
+    check("no box when the lookup is complete", globalBox(), null);
+    for (const change of [{civitai_status: "off"}, {civitai_status: "idle"}, {notice: "Presets written: 3 set"}]) {
+        await next(Object.assign({}, pony, change));
+        check("...nor with " + JSON.stringify(change), globalBox(), null);
+    }
     await next(Object.assign({}, pony, {civitai_status: "stopped", civitai_done: 400, civitai_total: 1609}));
-    check("...and where a lookup stopped", [globalValue(), globalFill()], ["Civitai lookup stopped at 400 / 1609", "24%"]);
+    check("the box is back, and says where, when a lookup stopped early", [globalValue(), globalFill()], ["Civitai lookup stopped at 400 / 1609", "24%"]);
     await next(Object.assign({}, pony, {civitai_complete: false, civitai_status: "stopped", civitai_done: 400, civitai_total: 1609}));
     check("lookup stopped early: says where", status(lora), "Civitai lookup stopped at 400 / 1609");
     await next(pony);
@@ -1054,8 +1055,11 @@ async function next(newPayload) {
     // Master switch off: everything this script added goes away.
     chip(lora, "pony").click();
     await settle();
+    await next(running);
+    const boxBefore = Boolean(globalBox());
     opts.model_filter_enabled = false;
-    await next(pony);
+    await next(running);
+    check("a box is there to be removed", boxBefore, true);
     check("disabled: no bar, no badges, no popup, no global status, nothing dimmed or hidden",
         [bar(lora), badge("a_pony"), root.querySelector(".model-filter-popup"),
             quicksettings.querySelector("#model-filter-global-status"), look("f_flux"), visible(lora)],

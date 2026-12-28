@@ -1081,6 +1081,18 @@ async function next(newPayload) {
     inFolder("pony", "c5", "flux");
     inFolder("pony", "c6", "xl", "pony");
     const hostOrder = styles.children.map((c) => c.name);
+    // The host's folder buttons. The last folder is empty.
+    const dirs = new FakeElement("div");
+    dirs.className = "extra-network-dirs";
+    styles.parentNode.insertBefore(dirs, styles);
+    ["all", "Mix\\", "Mix\\Old\\", "Only\\", "Pony\\", "Pon"].forEach(function (text) {
+        const b = new FakeElement("button");
+        b.className = "lg" + (text === "all" ? " search-all" : "");
+        b.textContent = "\n        " + text + "\n        ";
+        dirs.appendChild(b);
+    });
+    const dirButtons = () => dirs.children.filter((b) => !b.classes.has("model-filter-hidden")).map((b) => b.textContent.trim()).join(" ");
+    const allDirs = "all Mix\\ Mix\\Old\\ Only\\ Pony\\ Pon";
     const controls = new FakeElement("div");
     controls.id = "img2img_lora_controls";
     root.appendChild(controls);
@@ -1147,6 +1159,11 @@ async function next(newPayload) {
     stylesChip("pony").click();
     await settle();
     check("headings count what the chips leave, and go when nothing is left", layout(), "[\u25be MIX (1)] a1 [\u25b8 PONY (1)]");
+    check("folder buttons: only those that still show something, closed or not", dirButtons(), "all Mix\\ Pony\\");
+    stylesChip("illustrious").click();
+    stylesChip("pony").click();
+    await settle();
+    check("...in a subfolder counts for the folder above it", dirButtons(), "all Mix\\ Mix\\Old\\");
     let writes = 0;
     const append = styles.appendChild;
     styles.appendChild = function (el) { writes++; return append.call(this, el); };
@@ -1154,6 +1171,7 @@ async function next(newPayload) {
     await settle();
     delete styles.appendChild;
     check("chips do not rewrite a list whose order stays", writes, 0);
+    check("nothing filtered: every folder button is back", dirButtons(), allDirs);
 
     // The host's search box: it hides cards and tells nobody.
     const search = new FakeElement("input");
@@ -1167,6 +1185,14 @@ async function next(newPayload) {
     };
     searchFor("c", ["c5"]);
     check("a search opens folders, so that no result is missed", layout(), "[\u25be PONY (1)] c5");
+    check("...and leaves no folder button without the text in its name", dirButtons(), "all");
+    searchFor("PON", ["c5", "c6"]);
+    check("...only those that have it and show something", dirButtons(), "all Pony\\");
+    searchFor("mix\\", ["a1", "z3", "a2"]);
+    check("...a click on one of them, which searches for its name, keeps its subfolders", dirButtons(), "all Mix\\ Mix\\Old\\");
+    searchFor("old mix", ["a2"]);
+    check("...several words in any order, as the host searches", dirButtons(), "all Mix\\Old\\");
+    searchFor("c", ["c5"]);
     heading("PONY").click();
     check("...closing one is possible", layout(), "[\u25b8 PONY (1)]");
     searchFor("c6", ["c6"]);
@@ -1174,6 +1200,7 @@ async function next(newPayload) {
     searchFor("", hostOrder);
     check("...and afterwards all is as before", layout(),
         "[\u25be MIX (2)] a1 z3 [\u25b8 PONY (2)] [\u25be MIX/OLD (1)] a2 [\u25be ONLY (1)] b4");
+    check("...the folder buttons too", dirButtons(), allDirs);
     rowButton("Close all").click();
     check("Close all", layout(), "[\u25b8 MIX (2)] [\u25b8 PONY (2)] [\u25b8 MIX/OLD (1)] [\u25b8 ONLY (1)]");
     await sortBy("name");
@@ -1233,8 +1260,16 @@ async function next(newPayload) {
     await settle();
     await settle();
     check("...and applied to new buttons", [sortButtons(), activeSort(), order(styles)], ["default folder name", "folder", "a1 a2 b4"]);
+    heading("MIX").click();
+    searchFor("mix", ["a1"]);
+    check("a search again leaves only some folder buttons", dirButtons(), "all Mix\\");
     opts.model_filter_enabled = false;
     await next(kept);
+    check("disabled: the folder buttons are the host's again", dirButtons(), allDirs);
+    searchFor("only", ["b4"]);
+    const during = dirButtons();
+    searchFor("", hostOrder);
+    check("...and nothing reacts to a search any more", [during, dirButtons(), styles.querySelector(".model-filter-collapsed")], [allDirs, allDirs, null]);
     check("disabled: the button is gone and the host's default sort active", [sortButtons(), activeSort()], ["default name", "default"]);
     check("...and the headings", [styles.querySelector(".model-filter-folder"), styles.querySelector(".model-filter-collapsed")], [null, null]);
     opts.model_filter_enabled = true;

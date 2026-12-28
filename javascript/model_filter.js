@@ -228,6 +228,13 @@
             el.remove();
         });
         removeSortButtons();
+        app.querySelectorAll(CARD_CONTAINER_SELECTOR).forEach(function (container) {
+            removeHeadings(container);
+            folderButtons(container).forEach(function (el) {
+                el.classList.remove(HIDDEN_CLASS);
+            });
+            container.modelFilterDirs = null;
+        });
         closePopup();
         bulkBars = {};
     }
@@ -473,11 +480,15 @@
         if (top < 0) container.scrollTop += top;
     }
 
+    function searchText(container) {
+        const search = gradioApp().querySelector("#" + String(container.id).replace(/_cards$/, "_extra_search"));
+        return search && search.value ? search.value : "";
+    }
+
     // While something is searched for, folders are open, so that no result
     // is overlooked. Closing one then only counts for that search.
     function closedFolders(container) {
-        const search = gradioApp().querySelector("#" + String(container.id).replace(/_cards$/, "_extra_search"));
-        const text = search && search.value ? search.value : "";
+        const text = searchText(container);
         if (!text) {
             const key = selectionKey(container);
             return collapsed[key] = collapsed[key] || {};
@@ -490,22 +501,85 @@
 
     function foldersChanged() {
         store(COLLAPSED_STORAGE_KEY, collapsed);
-        updateAllHeadings();
+        updateAllFolders();
     }
 
-    function updateAllHeadings() {
-        gradioApp().querySelectorAll(CARD_CONTAINER_SELECTOR).forEach(updateHeadings);
+    function updateAllFolders() {
+        gradioApp().querySelectorAll(CARD_CONTAINER_SELECTOR).forEach(updateFolders);
     }
 
-    // Brings headings up to date with what is shown. Also on every poll:
-    // the host's search hides cards without anything else changing.
+    // Brings everything about folders up to date with what is shown. Also on
+    // every poll: the host's search hides cards without anything else changing.
+    function updateFolders(container) {
+        updateHeadings(container);
+        updateFolderButtons(container);
+    }
+
+    // Hidden by a chip, the "Hide" switch or the host's search; a card in a
+    // closed folder is not.
+    function isFilteredOut(card) {
+        return card.classList.contains(HIDDEN_CLASS) || card.classList.contains("hidden");
+    }
+
+    // The host's folder buttons above the cards ("all", "Chars\\", ...).
+    function folderButtons(container) {
+        const pane = container.closest(".extra-network-pane");
+        return pane ? Array.from(pane.querySelectorAll(".extra-network-dirs button")) : [];
+    }
+
+    function folderPath(text) {
+        return String(text).trim().replace(/\\/g, "/").replace(/^\/+|\/+$/g, "").toLowerCase();
+    }
+
+    // The cards of each folder. Read once: this is needed on every poll.
+    function rememberFolders(container, cards) {
+        const dirs = container.modelFilterDirs = new Map();
+        cards.forEach(function (card) {
+            const dir = card.getAttribute("data-sort-dir");
+            if (!dir) return;
+            const path = folderPath(dir);
+            if (!dirs.has(path)) dirs.set(path, []);
+            dirs.get(path).push(card);
+        });
+    }
+
+    // While something is filtered or searched for, only the folders that
+    // still show a model, in them or in a subfolder, and whose name contains
+    // what is searched for (each word of it, as the host searches).
+    function updateFolderButtons(container) {
+        const dirs = container.modelFilterDirs;
+        if (!dirs || !dirs.size) return;
+        const buttons = folderButtons(container);
+        if (!buttons.length) return;
+        const words = searchText(container).toLowerCase().split(" ");
+        let filtering = words.join("") !== "";
+        const shown = [];
+        dirs.forEach(function (cards, path) {
+            const left = cards.filter(function (card) {
+                return !isFilteredOut(card);
+            }).length;
+            if (left) shown.push(path);
+            if (left < cards.length) filtering = true;
+        });
+        buttons.forEach(function (el) {
+            const name = el.textContent.toLowerCase();
+            const path = folderPath(name);
+            const keep = !filtering || el.classList.contains("search-all") || (words.every(function (word) {
+                return name.indexOf(word) !== -1;
+            }) && shown.some(function (dir) {
+                return dir === path || dir.indexOf(path + "/") === 0;
+            }));
+            el.classList.toggle(HIDDEN_CLASS, !keep);
+        });
+    }
+
     function updateHeadings(container) {
         const folders = container.modelFilterFolders;
         if (!folders) return;
         const closed = closedFolders(container);
         folders.forEach(function (folder, key) {
             const shown = folder.cards.filter(function (card) {
-                return !card.classList.contains(HIDDEN_CLASS) && !card.classList.contains("hidden");
+                return !isFilteredOut(card);
             }).length;
             const isClosed = closed[key] === true;
             const text = (isClosed ? "\u25b8 " : "\u25be ") + folder.label + " (" + shown + ")";
@@ -1614,7 +1688,7 @@
                 && container.modelFilterKey === passKey(selection)) {
                 updateBar(container, ...container.modelFilterBarArgs);
                 ensureBulkBar(container);
-                updateHeadings(container);
+                updateFolders(container);
                 return;
             }
 
@@ -1677,7 +1751,8 @@
             let nodes = desired;
             if (byFolder) nodes = withHeadings(container, desired);
             else removeHeadings(container);
-            updateHeadings(container);
+            rememberFolders(container, cards);
+            updateFolders(container);
             updateBar(container, ...container.modelFilterBarArgs);
             ensureBulkBar(container);
 
@@ -1863,7 +1938,7 @@
                 window.addEventListener("resize", followPopup);
                 // After the host's own handler on the search box itself.
                 document.addEventListener("input", function (event) {
-                    if (event.target && /_extra_search$/.test(String(event.target.id || ""))) updateAllHeadings();
+                    if (event.target && /_extra_search$/.test(String(event.target.id || ""))) updateAllFolders();
                 });
                 document.addEventListener("keydown", function (event) {
                     if (event.key === "Escape") closePopup();

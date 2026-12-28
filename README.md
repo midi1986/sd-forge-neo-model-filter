@@ -86,6 +86,10 @@ Both tabs show what was detected and let you filter by it:
   use **Close all** / **Open all** in the top line above the list. Closed folders are
   remembered. While you search, folders are open, so that no result is
   overlooked.
+- **Folder buttons** — the WebUI's own folder buttons above the cards follow
+  the filters and the search: only folders that still show a model are
+  offered and, while you search, only those with the search text in their
+  name. **all** is always there and brings the others back.
 - **LoRAs that don't fit** — the switches above the chips in the LoRA tab
   say what happens to LoRAs that do not fit the selected checkpoint, and
   how many there are: **Dim**, **Move down** (after the others) and

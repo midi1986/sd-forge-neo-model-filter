@@ -68,7 +68,8 @@
    host's "hidden", so the host's search box and the chips compose. */
 .card.model-filter-hidden,
 .card.model-filter-collapsed,
-.model-filter-folder.model-filter-hidden {
+.model-filter-folder.model-filter-hidden,
+.extra-network-dirs button.model-filter-hidden {
     display: none !important;
 }
 

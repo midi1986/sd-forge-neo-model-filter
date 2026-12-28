@@ -1267,9 +1267,9 @@ async function next(newPayload) {
     await next(kept);
     check("disabled: the folder buttons are the host's again", dirButtons(), allDirs);
     searchFor("only", ["b4"]);
-    const during = dirButtons();
+    const whileOff = dirButtons();
     searchFor("", hostOrder);
-    check("...and nothing reacts to a search any more", [during, dirButtons(), styles.querySelector(".model-filter-collapsed")], [allDirs, allDirs, null]);
+    check("...and nothing reacts to a search any more", [whileOff, dirButtons(), styles.querySelector(".model-filter-collapsed")], [allDirs, allDirs, null]);
     check("disabled: the button is gone and the host's default sort active", [sortButtons(), activeSort()], ["default name", "default"]);
     check("...and the headings", [styles.querySelector(".model-filter-folder"), styles.querySelector(".model-filter-collapsed")], [null, null]);
     opts.model_filter_enabled = true;
